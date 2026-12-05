@@ -1,5 +1,6 @@
 export type Category =
   | 'Web & SaaS'
+  | 'AI & ML'
   | 'Desktop Systems'
   | 'Telegram Mini Apps'
   | 'Telegram Bots'
@@ -7,6 +8,7 @@ export type Category =
 
 export const CATEGORIES: Category[] = [
   'Web & SaaS',
+  'AI & ML',
   'Desktop Systems',
   'Telegram Mini Apps',
   'Telegram Bots',
@@ -40,6 +42,8 @@ export interface Project {
   summary: string
   featured?: boolean
   demoUrl?: string
+  videoUrl?: string
+  downloadUrl?: string
   githubUrl?: string
   detail: ProjectDetail
 }
@@ -424,6 +428,8 @@ export function categoryTone(category: Category): string {
   switch (category) {
     case 'Web & SaaS':
       return '#c9a86a'
+    case 'AI & ML':
+      return '#6bc9b4'
     case 'Desktop Systems':
       return '#7ea8d8'
     case 'Telegram Mini Apps':

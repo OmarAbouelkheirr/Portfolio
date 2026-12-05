@@ -79,6 +79,67 @@ const baleghProject: PortfolioProject = {
   },
 }
 
+const nabraProject: PortfolioProject = {
+  id: 'nabra',
+  title: 'Nabra',
+  category: 'AI & ML',
+  year: '2026',
+  tags: ['Flutter', 'On-Device AI', 'Sherpa ONNX', 'CAM++', 'ResNet34', 'Conformer-CTC', 'RBF-SVM', 'Python'],
+  summary:
+    '100% offline Android app that identifies Quran reciters (CAM++ + ResNet34 + RBF-SVM) and recited Surah & Ayahs (Conformer-CTC + Smith-Waterman) on-device via Sherpa ONNX and Flutter.',
+  videoUrl: 'https://drive.google.com/file/d/1Li4O_cZ82DCyJn3Tnwp_GUWMsZrE7Rtb/view?usp=sharing',
+  downloadUrl: 'https://drive.google.com/file/d/1T7oTxwTxZEjLTN5hump6Soc8nfNIRNml/view?usp=sharing',
+  githubUrl: 'https://github.com/OmarAbouelkheirr/Nabra',
+  detail: {
+    overview:
+      'Nabra is an applied Machine Learning and Arabic-first Android application that answers a simple question completely offline: who is reciting the Quran, and which Surah and Ayahs are being recited? It combines pretrained speaker embeddings, classical ML, Quran-specific speech recognition, and sequence alignment on-device without a backend or internet permission.',
+    problem:
+      'Identifying both the Quran reciter and exact recited passage from short noisy microphone recordings or shared media clips typically relies on cloud APIs, struggles with partial or repeated Ayahs, and risks displaying raw ASR errors instead of authentic Quranic text.',
+    solution:
+      'A dual-engine on-device inference architecture running sequentially in background Dart isolates via Sherpa ONNX: L2-normalized weighted fusion of CAM++ (75%) and ResNet34 (25%) speaker embeddings classified by an OvR RBF-SVM exported to compact float16 QSVM v3, paired with an INT8 Conformer-CTC Quran ASR model, inverted n-gram index, and Smith-Waterman local alignment against the canonical Uthmani corpus.',
+    role:
+      'ML & Mobile Software Engineer: built the speaker training and evaluation pipeline in Python, exported the compact float16 SVM scorer to native Dart, benchmarked Tiny vs. Small INT8 Quran ASR models, designed the normalization and Smith-Waterman alignment engine, and developed the offline Arabic-first Flutter & Kotlin Android app.',
+    stack: [
+      'Flutter',
+      'Dart',
+      'Kotlin',
+      'Sherpa ONNX',
+      '3D-Speaker CAM++',
+      'WeSpeaker ResNet34',
+      'Conformer-CTC INT8',
+      'scikit-learn (OvR RBF-SVM)',
+      'Smith-Waterman Alignment',
+      'Python',
+      'FastAPI',
+      'FFmpeg',
+    ],
+    features: [
+      '100% offline on-device recognition with no internet permission or cloud API required',
+      'Reciter recognition across 31 enrolled reciters (89.83% closed-set accuracy, 87.88% Macro-F1) with unknown-reciter rejection',
+      'Surah and Ayah passage identification supporting partial Ayahs and consecutive Ayah ranges across all 114 Surahs (6,236 Ayahs)',
+      'Displays authentic canonical Uthmani Quran text from the local dataset rather than raw ASR output',
+      'Handles ambiguous and repeated Quran phrases without forcing false single-location matches',
+      'Supports 10-second microphone recording, local audio/video import, and Android Share Sheet media sharing',
+      'Local recognition history storing past results and Quran references without rerunning inference',
+      'Arabic-first RTL interface with Cairo UI typography, Amiri Quran typography, and light/dark themes',
+    ],
+    architecture: [
+      'Native Android audio decoding converting microphone, audio, video, or shared media into 16 kHz mono PCM',
+      'Reciter engine: 3D-Speaker CAM++ (75%) and WeSpeaker ResNet34 (25%) 768-dim weighted fusion scored by native Dart float16 OvR RBF-SVM with rejection threshold',
+      'Passage engine: INT8 Conformer-CTC Quran ASR (34.41 MiB) running on Sherpa ONNX CPU',
+      'Deterministic Quran normalization, inverted word/bigram/trigram index, and Smith-Waterman local sequence alignment',
+      'Sequential background Dart isolate orchestration merging independent engine results into unified UI and local history',
+    ],
+    challenges: [
+      'Limiting CPU contention and peak memory on mobile by running the two heavy inference engines sequentially off the UI thread',
+      'Exporting scikit-learn OvR RBF-SVM into a compact float16 QSVM v3 binary format with native Dart scoring',
+      'Tolerating ASR transcription errors, incomplete Ayahs, Basmala prefixes, and repeated phrases while rejecting non-Quran audio',
+      'Preventing data leakage during speaker training through recording deduplication, mislabeled-file filtering, and microphone/reverberation augmentation',
+    ],
+    screenshots: [],
+  },
+}
+
 const projectLinkOverrides: Record<string, Pick<PortfolioProject, 'demoUrl' | 'githubUrl'>> = {
   eventhub: {
     demoUrl: 'http://onlineticketing.runasp.net/',
@@ -126,6 +187,7 @@ export const FEATURED_ID = 'balegh'
 
 export const projects: PortfolioProject[] = [
   baleghProject,
+  nabraProject,
   ...(baseProjects
     .filter((project) => project.id !== 'masar')
     .map((project) => ({

@@ -67,7 +67,7 @@ export function ProjectDetailPage() {
 
   const tone = categoryTone(project.category)
   const detail = project.detail
-  const hasLinks = Boolean(project.demoUrl || project.githubUrl)
+  const hasLinks = Boolean(project.demoUrl || project.videoUrl || project.downloadUrl || project.githubUrl)
   const architectureNumber = detail.features?.length ? '07' : '06'
   const challengesNumber = detail.features?.length ? '08' : '07'
   const screenshotsNumber = detail.features?.length ? '09' : '08'
@@ -115,6 +115,26 @@ export function ProjectDetailPage() {
                 {project.demoUrl ? (
                   <a className="dark-btn dark-btn-primary" href={project.demoUrl} target="_blank" rel="noreferrer">
                     {copy.openLiveDemo}
+                  </a>
+                ) : null}
+                {project.videoUrl ? (
+                  <a
+                    className={`dark-btn${!project.demoUrl ? ' dark-btn-primary' : ''}`}
+                    href={project.videoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {copy.watchDemoVideo}
+                  </a>
+                ) : null}
+                {project.downloadUrl ? (
+                  <a
+                    className={`dark-btn${!project.demoUrl && !project.videoUrl ? ' dark-btn-primary' : ''}`}
+                    href={project.downloadUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {copy.downloadApk}
                   </a>
                 ) : null}
                 {project.githubUrl ? (
