@@ -29,7 +29,7 @@ export const uiCopy = {
     projectsDeck: 'One featured system, then the collection, filterable by category.',
     awardsTitle: 'Awards & Recognition',
     marsAwardEvent: 'NASA Space Apps Challenge 2026 · Cairo',
-    marsAwardResult: 'Cairo Local Winner · Nominated for Global Judging',
+    marsAwardResult: 'Cairo Local Winner · Global Nominees',
     marsAwardSummary: 'A 3D browser game where kids restore a Martian outpost by balancing power, water, oxygen, food, and radiation safety.',
     marsAwardPlay: 'Play on desktop',
     coursesKicker: 'TECHNICAL EDUCATION',
