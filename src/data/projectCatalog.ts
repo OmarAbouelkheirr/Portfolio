@@ -140,6 +140,68 @@ const nabraProject: PortfolioProject = {
   },
 }
 
+const taqyeemProject: PortfolioProject = {
+  id: 'taqyeem',
+  title: 'Taqyeem',
+  category: 'Web & SaaS',
+  year: '2026',
+  tags: ['.NET 10', 'Angular 22', 'Flutter', 'PostgreSQL', 'SignalR', 'MCP Server', 'Multi-Tenant SaaS', 'Docker'],
+  summary:
+    'Multi-tenant Arabic-first educational assessment platform combining teacher question banks, KaTeX/MathLive equations, student mistake-practice, guardian result lookup, a Teacher MCP server, and a protected-exam Flutter Android companion.',
+  detail: {
+    overview:
+      'Taqyeem is a full-stack, multi-tenant Arabic-first assessment SaaS platform built for teachers, students, guardians, and platform administrators. It brings question bank authoring, assessment lifecycle management, automatic grading and analytics, mistake-based practice, AI client integration via a scoped Teacher MCP server, and a native Android protected-exam companion into one unified system.',
+    problem:
+      'Educators needed a reliable Arabic RTL assessment platform supporting math and chemistry equations, bulk CSV question import, flexible grading/review policies, guardian progress lookup, and secure exam delivery without sacrificing tenant isolation or operational resilience.',
+    solution:
+      'A multi-tenant ASP.NET Core 10 and PostgreSQL backend paired with an Angular 22 web workspace, SignalR real-time notifications, a stateless Streamable HTTP MCP server for AI-assisted teacher workflows, and a Flutter Android companion app using short-lived hashed handoff tickets and FLAG_SECURE for protected exams—deployed via Docker Compose behind Caddy with pgBackRest S3 WAL archiving.',
+    role:
+      'Full-Stack & Product Engineer: architected the multi-tenant .NET 10 backend, PostgreSQL schema, authentication/authorization schemes, Teacher MCP server, Angular 22 RTL web platform, Flutter Android protected-exam companion, and containerized production deployment.',
+    stack: [
+      '.NET 10',
+      'ASP.NET Core 10',
+      'Entity Framework Core',
+      'PostgreSQL',
+      'SignalR',
+      'Angular 22',
+      'TypeScript',
+      'KaTeX & MathLive',
+      'Flutter',
+      'Android App Links',
+      'Streamable HTTP MCP',
+      'Docker Compose',
+      'Caddy',
+      'pgBackRest',
+      'Playwright',
+    ],
+    features: [
+      'Multi-tenant teacher workspaces with self-registration onboarding, trial management, and platform-admin provisioning',
+      'Grade-linked question banks, folders, tags, difficulty levels, CSV preview/import, and automatic filtered quiz generation',
+      'Rich equation authoring and rendering using MathLive, KaTeX, LaTeX, and mhchem formulas',
+      'Full assessment lifecycle: scheduling, timers, shuffling, attempt/result visibility policies, public links/codes, and QR sharing',
+      'Automatic grading, question accuracy analytics, Excel-compatible CSV export, and student mistake-review practice mode',
+      'Guardian inquiry portal (/parent) using shareable and rotatable student inquiry codes without exposing unreleased scores',
+      'Stateless Streamable HTTP Teacher MCP server with scoped, revocable Bearer tokens for AI-assisted question, quiz, and analytics workflows',
+      'Protected Exam Mode with Flutter Android companion, FLAG_SECURE screen capture mitigation, 60-second SHA-256 hashed handoff tickets, and isolated MobileExam sessions',
+      'Real-time notification inbox via SignalR with feature-gated scheduling and platform announcements',
+    ],
+    architecture: [
+      'Multi-tenant ASP.NET Core 10 API with role/tenant isolation across Platform Admin, Teacher, Student, and Guardian flows',
+      'Angular 22 Arabic-first RTL frontend with shared design-token enforcement, KaTeX/MathLive formula editor, and SignalR client',
+      'Stateless Streamable HTTP MCP endpoint authenticated via scoped, revocable Teacher Bearer tokens',
+      'Flutter Android companion using HTTPS App Links, QR handoff, single-use hashed tickets, and filtered unique PostgreSQL session index',
+      'Production Docker Compose stack behind Caddy automatic HTTPS, with PostgreSQL continuous WAL archiving to S3 via pgBackRest',
+    ],
+    challenges: [
+      'Enforcing strict tenant and role isolation across web JWTs, Teacher MCP Bearer tokens, and dedicated MobileExam session tokens',
+      'Designing race-safe single-session protected exam ticket redemption and recovery without losing saved student answers or server deadlines',
+      'Supporting bidirectional Arabic RTL layouts alongside left-to-right KaTeX/MathLive mathematical and chemical formulas',
+      'Hardening production deployment with non-root containers, internal database networking, automated pgBackRest backups, and Playwright visual/E2E verification',
+    ],
+    screenshots: [],
+  },
+}
+
 const projectLinkOverrides: Record<string, Pick<PortfolioProject, 'demoUrl' | 'githubUrl'>> = {
   eventhub: {
     demoUrl: 'http://onlineticketing.runasp.net/',
@@ -188,6 +250,7 @@ export const FEATURED_ID = 'balegh'
 export const projects: PortfolioProject[] = [
   baleghProject,
   nabraProject,
+  taqyeemProject,
   ...(baseProjects
     .filter((project) => project.id !== 'masar')
     .map((project) => ({
