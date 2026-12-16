@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type TouchEvent } from 'react'
 import type { ProjectScreenshot } from '../data/projectImages.ts'
 import { useLanguage } from '../i18n/LanguageContext.tsx'
 import { uiCopy } from '../i18n/content.ts'
@@ -6,6 +6,7 @@ import { uiCopy } from '../i18n/content.ts'
 interface ProjectGalleryProps {
   projectTitle: string
   screenshots: ProjectScreenshot[]
+  videoUrl?: string
 }
 
 function ChevronLeftIcon() {
@@ -24,28 +25,40 @@ function ChevronRightIcon() {
   )
 }
 
-export function ProjectGallery({ projectTitle, screenshots }: ProjectGalleryProps) {
-  const [activeIndex, setActiveIndex] = useState<number | null>(null)
+function ExpandIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+    </svg>
+  )
+}
+
+export function ProjectGallery({ projectTitle, screenshots, videoUrl }: ProjectGalleryProps) {
+  const [selectedIndex, setSelectedIndex] = useState(0)
+  const [lightboxOpen, setLightboxOpen] = useState(false)
+  const touchStartX = useRef<number | null>(null)
   const { language, direction } = useLanguage()
   const copy = uiCopy[language]
 
-  const close = useCallback(() => setActiveIndex(null), [])
+  const safeIndex = screenshots.length > 0 ? Math.min(selectedIndex, screenshots.length - 1) : 0
+
+  const close = useCallback(() => setLightboxOpen(false), [])
+
   const showPrevious = useCallback(() => {
-    setActiveIndex((current) => {
-      if (current === null) return current
-      return (current - 1 + screenshots.length) % screenshots.length
-    })
+    setSelectedIndex((current) => (current - 1 + screenshots.length) % screenshots.length)
   }, [screenshots.length])
 
   const showNext = useCallback(() => {
-    setActiveIndex((current) => {
-      if (current === null) return current
-      return (current + 1) % screenshots.length
-    })
+    setSelectedIndex((current) => (current + 1) % screenshots.length)
   }, [screenshots.length])
 
   useEffect(() => {
-    if (activeIndex === null) return
+    setSelectedIndex(0)
+    setLightboxOpen(false)
+  }, [projectTitle])
+
+  useEffect(() => {
+    if (!lightboxOpen) return
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') close()
@@ -66,41 +79,132 @@ export function ProjectGallery({ projectTitle, screenshots }: ProjectGalleryProp
       document.body.classList.remove('gallery-open')
       window.removeEventListener('keydown', onKeyDown)
     }
-  }, [activeIndex, close, direction, showNext, showPrevious])
+  }, [lightboxOpen, close, direction, showNext, showPrevious])
 
-  const activeScreenshot = activeIndex === null ? null : screenshots[activeIndex]
+  const handleTouchStart = (event: TouchEvent) => {
+    touchStartX.current = event.changedTouches[0]?.clientX ?? null
+  }
+
+  const handleTouchEnd = (event: TouchEvent) => {
+    if (touchStartX.current === null || screenshots.length < 2) return
+    const endX = event.changedTouches[0]?.clientX ?? touchStartX.current
+    const delta = endX - touchStartX.current
+    touchStartX.current = null
+    if (Math.abs(delta) < 42) return
+
+    if (direction === 'rtl') {
+      if (delta > 0) showNext()
+      else showPrevious()
+    } else {
+      if (delta > 0) showPrevious()
+      else showNext()
+    }
+  }
+
+  if (screenshots.length === 0) return null
+
+  const currentScreenshot = screenshots[safeIndex]
   const previousIcon = direction === 'rtl' ? <ChevronRightIcon /> : <ChevronLeftIcon />
   const nextIcon = direction === 'rtl' ? <ChevronLeftIcon /> : <ChevronRightIcon />
 
   return (
     <>
-      <div className="project-gallery-grid">
-        {screenshots.map((screenshot, index) => (
-          <figure className="dark-shot project-gallery-card" key={screenshot.src}>
+      <div className="gallery-showcase">
+        <div
+          className="gallery-stage-wrap"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
+          <div className="gallery-stage dark-hero-frame">
             <button
               type="button"
-              className="project-gallery-trigger"
-              onClick={() => setActiveIndex(index)}
-              aria-label={`${copy.openInGallery}: ${screenshot.title}`}
+              className="gallery-stage-trigger"
+              onClick={() => setLightboxOpen(true)}
+              aria-label={`${copy.openInGallery}: ${currentScreenshot.title}`}
             >
-              <div className="dark-hero-frame dark-shot-frame">
-                <img
-                  src={screenshot.src}
-                  alt={`${projectTitle} — ${screenshot.title}`}
-                  loading="lazy"
-                />
-                <span className="project-gallery-open-label">{copy.viewImage}</span>
-              </div>
+              <img
+                src={currentScreenshot.src}
+                alt={`${projectTitle} — ${currentScreenshot.title}`}
+                loading="eager"
+              />
             </button>
-            <figcaption>
-              <strong>{screenshot.title}</strong>
-              <span>{screenshot.description}</span>
-            </figcaption>
-          </figure>
-        ))}
+
+            {screenshots.length > 1 ? (
+              <>
+                <button
+                  type="button"
+                  className="gallery-stage-nav gallery-stage-prev"
+                  onClick={showPrevious}
+                  aria-label={copy.previousImage}
+                >
+                  {previousIcon}
+                </button>
+                <button
+                  type="button"
+                  className="gallery-stage-nav gallery-stage-next"
+                  onClick={showNext}
+                  aria-label={copy.nextImage}
+                >
+                  {nextIcon}
+                </button>
+              </>
+            ) : null}
+
+            <button
+              type="button"
+              className="gallery-fullscreen-btn"
+              onClick={() => setLightboxOpen(true)}
+              aria-label={copy.openInGallery}
+            >
+              <ExpandIcon />
+              <span>{copy.viewImage}</span>
+            </button>
+          </div>
+
+          <div className="gallery-caption-bar">
+            <div className="gallery-caption-text">
+              <div className="gallery-caption-head">
+                <strong>{currentScreenshot.title}</strong>
+                <span className="gallery-counter">
+                  {safeIndex + 1} / {screenshots.length}
+                </span>
+              </div>
+              <p>{currentScreenshot.description}</p>
+            </div>
+
+            {videoUrl ? (
+              <a
+                className="dark-btn gallery-video-btn"
+                href={videoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {copy.watchDemoVideo}
+              </a>
+            ) : null}
+          </div>
+        </div>
+
+        {screenshots.length > 1 ? (
+          <div className="gallery-thumbs" role="tablist" aria-label={copy.galleryThumbnails}>
+            {screenshots.map((screenshot, index) => (
+              <button
+                type="button"
+                role="tab"
+                key={screenshot.src}
+                className={`gallery-thumb${index === safeIndex ? ' is-active' : ''}`}
+                onClick={() => setSelectedIndex(index)}
+                aria-selected={index === safeIndex}
+                aria-label={`${screenshot.title} (${index + 1} / ${screenshots.length})`}
+              >
+                <img src={screenshot.src} alt="" loading="lazy" />
+              </button>
+            ))}
+          </div>
+        ) : null}
       </div>
 
-      {activeScreenshot && activeIndex !== null ? (
+      {lightboxOpen ? (
         <div
           className="project-lightbox"
           role="dialog"
@@ -113,34 +217,55 @@ export function ProjectGallery({ projectTitle, screenshots }: ProjectGalleryProp
           <div className="project-lightbox-panel">
             <div className="project-lightbox-topbar">
               <div>
-                <strong>{activeScreenshot.title}</strong>
-                <span>{activeIndex + 1} / {screenshots.length}</span>
+                <strong>{currentScreenshot.title}</strong>
+                <span>{safeIndex + 1} / {screenshots.length}</span>
               </div>
-              <button type="button" className="project-lightbox-close" onClick={close} aria-label={copy.closeGallery}>×</button>
+              <button
+                type="button"
+                className="project-lightbox-close"
+                onClick={close}
+                aria-label={copy.closeGallery}
+              >
+                ×
+              </button>
             </div>
 
-            <div className="project-lightbox-stage">
+            <div
+              className="project-lightbox-stage"
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+            >
               {screenshots.length > 1 ? (
-                <button type="button" className="project-lightbox-nav project-lightbox-prev" onClick={showPrevious} aria-label={copy.previousImage}>
+                <button
+                  type="button"
+                  className="project-lightbox-nav project-lightbox-prev"
+                  onClick={showPrevious}
+                  aria-label={copy.previousImage}
+                >
                   {previousIcon}
                 </button>
               ) : null}
 
               <img
-                src={activeScreenshot.src}
-                alt={`${projectTitle} — ${activeScreenshot.title}`}
+                src={currentScreenshot.src}
+                alt={`${projectTitle} — ${currentScreenshot.title}`}
               />
 
               {screenshots.length > 1 ? (
-                <button type="button" className="project-lightbox-nav project-lightbox-next" onClick={showNext} aria-label={copy.nextImage}>
+                <button
+                  type="button"
+                  className="project-lightbox-nav project-lightbox-next"
+                  onClick={showNext}
+                  aria-label={copy.nextImage}
+                >
                   {nextIcon}
                 </button>
               ) : null}
             </div>
 
             <div className="project-lightbox-caption">
-              <strong>{activeScreenshot.title}</strong>
-              <p>{activeScreenshot.description}</p>
+              <strong>{currentScreenshot.title}</strong>
+              <p>{currentScreenshot.description}</p>
             </div>
 
             {screenshots.length > 1 ? (
@@ -149,10 +274,10 @@ export function ProjectGallery({ projectTitle, screenshots }: ProjectGalleryProp
                   <button
                     type="button"
                     key={screenshot.src}
-                    className={index === activeIndex ? 'is-active' : ''}
-                    onClick={() => setActiveIndex(index)}
+                    className={index === safeIndex ? 'is-active' : ''}
+                    onClick={() => setSelectedIndex(index)}
                     aria-label={`${copy.viewImage}: ${screenshot.title}`}
-                    aria-current={index === activeIndex ? 'true' : undefined}
+                    aria-current={index === safeIndex ? 'true' : undefined}
                   >
                     <img src={screenshot.src} alt="" loading="lazy" />
                   </button>

@@ -75,6 +75,69 @@ export const expertise = [
   { title: 'Unity Games', detail: 'Gameplay programming, ScriptableObject event architectures, and interactive mechanics.' },
 ]
 
+export interface ExperienceItem {
+  id: string
+  role: string
+  organization: string
+  location: string
+  period: string
+  summary: string
+  highlights: string[]
+  technologies: string[]
+}
+
+export interface EducationItem {
+  degree: string
+  institution: string
+  location: string
+  period: string
+  details: string[]
+}
+
+export const experience: ExperienceItem[] = [
+  {
+    id: 'depi-dotnet',
+    role: '.NET Full Stack Web Developer — Intern',
+    organization: 'Digital Egypt Pioneers Initiative (DEPI)',
+    location: 'Egypt · Hybrid',
+    period: 'Oct 2024 – May 2025',
+    summary:
+      'Completed a 6-month intensive full-stack engineering program focused on ASP.NET Core Web API, Entity Framework Core, SQL Server, and team-based delivery.',
+    highlights: [
+      'Designed and built RESTful backend services and database schemas with ASP.NET Core, EF Core, and SQL Server.',
+      'Led backend architecture and team coordination for EventHub, a graduation-level event ticketing platform with JWT authentication, RBAC, and QR verification.',
+      'Collaborated across Git/GitHub workflows with structured task division and code reviews.',
+      'Earned the Full Stack .NET Web Developer Certificate from MCIT (Egypt).',
+    ],
+    technologies: ['C#', 'ASP.NET Core', 'Web API', 'EF Core', 'SQL Server', 'JWT', 'Git'],
+  },
+  {
+    id: 'mansoura-dtc',
+    role: 'Full Stack Web Developer — Intern',
+    organization: 'Mansoura University (DTC)',
+    location: 'El Mansoura, Egypt · Hybrid',
+    period: 'Jun 2024 – Oct 2024',
+    summary:
+      'Built backend CRUD modules, RESTful APIs, and full-stack web features integrating relational persistence with modern frontend workflows.',
+    highlights: [
+      'Implemented CRUD modules, request validation, and RESTful API endpoints using Laravel and MySQL.',
+      'Practiced MVC architecture and frontend-to-backend integration workflows with React.',
+    ],
+    technologies: ['Laravel', 'MySQL', 'REST APIs', 'MVC', 'React'],
+  },
+]
+
+export const education: EducationItem = {
+  degree: 'B.Sc. in Computer Science (In Progress)',
+  institution: 'MET Academy',
+  location: 'Mansoura, Egypt',
+  period: 'Expected Graduation: 2027',
+  details: [
+    'Core coursework: Algorithms, Data Structures, Object-Oriented Programming (OOP), and Database Systems.',
+    'Active technical educator: leading peer study groups and publishing structured CS & AI courses on YouTube.',
+  ],
+}
+
 export const career = [
   { year: '2021', title: 'Started software development', detail: 'First programs, first commits, the foundation of the craft.' },
   { year: '2021', title: 'Telegram bot development', detail: 'Early automation bots and conversational services.' },

@@ -71,8 +71,8 @@ html[dir='rtl'] .dark-detail-section h2 {
 }
 
 html[dir='rtl'] .dark-hero h1 {
-  max-width: 17ch;
-  line-height: 1.18;
+  max-width: 22ch;
+  line-height: 1.24;
 }
 
 html[dir='rtl'] .dark-detail-hero h1 {
@@ -168,6 +168,54 @@ html[dir='rtl'] .project-lightbox-thumbs {
 
 html[dir='rtl'] .project-lightbox-topbar > div {
   direction: rtl;
+}
+
+html[dir='rtl'] .featured-type,
+html[dir='rtl'] .featured-label,
+html[dir='rtl'] .sys-preview-eyebrow,
+html[dir='rtl'] .sys-preview-layer-label,
+html[dir='rtl'] .exp-subkicker,
+html[dir='rtl'] .case-meta-strip dt,
+html[dir='rtl'] .arch-layer-label,
+html[dir='rtl'] .case-decision-grid dt,
+html[dir='rtl'] .case-challenge-body dt,
+html[dir='rtl'] .case-next-type {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[dir='rtl'] .featured-highlights li {
+  padding-left: 0;
+  padding-right: 1.15rem;
+}
+
+html[dir='rtl'] .featured-highlights li::before {
+  left: auto;
+  right: 0;
+}
+
+html[dir='rtl'] .gallery-stage-prev {
+  left: auto;
+  right: 0.85rem;
+}
+
+html[dir='rtl'] .gallery-stage-next {
+  right: auto;
+  left: 0.85rem;
+}
+
+html[dir='rtl'] .gallery-fullscreen-btn {
+  right: auto;
+  left: 0.85rem;
+}
+
+html[dir='rtl'] .gallery-thumbs {
+  direction: rtl;
+}
+
+html[dir='rtl'] .dark-card:hover .dark-arrow,
+html[dir='rtl'] .dark-btn:hover .dark-arrow {
+  transform: translateX(-5px);
 }
 
 @media (max-width: 640px) {

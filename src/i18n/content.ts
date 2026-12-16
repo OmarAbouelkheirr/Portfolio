@@ -1,12 +1,33 @@
-import { about, career, expertise, profile, type Category } from '../data/portfolioData.ts'
+import {
+  about,
+  career,
+  education,
+  experience,
+  expertise,
+  profile,
+  type Category,
+  type EducationItem,
+  type ExperienceItem,
+} from '../data/portfolioData.ts'
 import { coursesCatalog, type CourseItem } from '../data/coursesCatalog.ts'
 import { certificatesCatalog, type CertificateCategory, type CertificateItem } from '../data/certificatesData.ts'
-import type { PortfolioProject } from '../data/projectCatalog.ts'
+import type {
+  ArchitectureDiagramData,
+  ContributionGroup,
+  EngineeringDecision,
+  FeatureGroup,
+  PortfolioProject,
+  ProjectPreviewBlueprint,
+  ResultsAndLessons,
+  TechnicalChallenge,
+} from '../data/projectCatalog.ts'
 import type { ProjectScreenshot } from '../data/projectImages.ts'
 import type { Language } from './LanguageContext.tsx'
 
 export const uiCopy = {
   en: {
+    navFeatured: 'Selected Work',
+    navExperience: 'Experience',
     navProjects: 'Projects',
     navCourses: 'Courses',
     navCertificates: 'Certificates',
@@ -14,20 +35,47 @@ export const uiCopy = {
     navJourney: 'Journey',
     navAbout: 'About',
     navOverview: 'Overview',
+    navPreview: 'Preview',
+    navContribution: 'Contribution',
     navSolution: 'Solution',
     navFeatures: 'Features',
     navArchitecture: 'Architecture',
+    navDecisions: 'Decisions',
     siteNavigation: 'Site navigation',
     menu: 'Menu',
     resume: 'Resume',
-    heroHeading: 'Building software for',
-    heroAccent: ' SaaS & business systems.',
+    heroKicker: 'Backend-focused Software Engineer · Egypt · Remote',
+    heroHeading: 'Backend-focused Software Engineer specializing in',
+    heroAccent: ' .NET, scalable APIs, and multi-tenant SaaS platforms.',
+    heroDeck:
+      'I turn business requirements into production-ready software, from database design and API development to deployment and infrastructure.',
+    viewWork: 'View My Work',
     viewProjects: 'View projects',
-    downloadResume: 'Download resume',
-    theWork: 'The work',
-    projectsTitle: 'Projects',
-    projectsDeck: 'One featured system, then the collection, filterable by category.',
-    awardsTitle: 'Awards & Recognition',
+    downloadResume: 'Download Resume',
+    selectedWorkKicker: 'SELECTED WORK',
+    featuredProjectsTitle: 'Featured Projects',
+    featuredProjectsDeck:
+      'Flagship engineering systems built end to end—highlighting multi-tenant architecture, production LMS delivery, and on-device AI.',
+    myRoleLabel: 'My Role',
+    highlightsLabel: 'Engineering Highlights',
+    techStackLabel: 'Technology Stack',
+    viewCaseStudy: 'View Case Study',
+    liveDemo: 'Live Demo',
+    watchDemo: 'Watch Demo',
+    sourceCode: 'Source Code',
+    experienceKicker: 'EXPERIENCE & EDUCATION',
+    experienceTitle: 'Professional Experience',
+    experienceDeck:
+      'Hands-on backend and full-stack internships alongside continuous computer science study and production product delivery.',
+    educationLabel: 'Education',
+    careerMilestonesLabel: 'Career Timeline',
+    theWork: 'MORE WORK',
+    projectsTitle: 'Other Projects',
+    projectsDeck: 'Additional web platforms, desktop business systems, Telegram products, and Unity projects—filterable by category.',
+    showMoreProjects: 'Show More Projects',
+    showFewerProjects: 'Show Fewer Projects',
+    awardsTitle: 'Awards & Achievements',
+    awardsKicker: 'RECOGNITION',
     marsAwardEvent: 'NASA Space Apps Challenge 2026 · Cairo',
     marsAwardResult: 'Cairo Local Winner · Global Nominees',
     marsAwardSummary: 'A 3D browser game where kids restore a Martian outpost by balancing power, water, oxygen, food, and radiation safety.',
@@ -48,48 +96,81 @@ export const uiCopy = {
     credentialIssuer: 'Issued by',
     issuedDateLabel: 'Issued',
     featured: 'Featured',
-    openCaseStudy: 'Open case study',
-    capabilities: 'Capabilities',
-    expertiseTitle: 'Engineering expertise',
+    openCaseStudy: 'View Case Study',
+    capabilities: 'TECHNICAL EXPERTISE',
+    expertiseTitle: 'Technical Expertise',
+    expertiseDeck: 'Core capabilities centered on backend systems, SaaS architecture, and end-to-end product engineering.',
     theRecord: 'The record',
     journeyTitle: 'Career journey',
     contact: 'Contact',
-    footerTitle: 'Build dependable systems.',
-    footerDeck: 'Open to software engineering roles and SaaS / business-system engagements.',
+    footerTitle: 'Let’s build dependable systems.',
+    footerDeck: 'Open to backend & full-stack software engineering roles and SaaS / business-system engagements.',
     projectNotFound: 'Project not found',
     backToProjects: 'Back to projects',
-    openLiveDemo: 'Open live demo',
-    watchDemoVideo: 'Watch demo video',
+    openLiveDemo: 'Live Demo',
+    watchDemoVideo: 'Watch Demo',
     downloadApk: 'Download Android APK',
-    viewSource: 'View source',
-    noLinks: 'No public demo or repository — screenshots only.',
+    viewSource: 'Source Code',
+    noLinks: 'Private codebase — architecture and product breakdown below.',
+    metaRole: 'Role',
+    metaYear: 'Year',
+    metaStatus: 'Status',
+    metaCategory: 'Category',
+    overviewLabel: 'Project Overview',
+    overviewTitle: 'Project Overview',
+    previewLabel: 'Product Preview',
+    previewTitle: 'Product Preview',
+    contributionLabel: 'My Contribution',
+    contributionTitle: 'My Contribution',
+    problemLabel: 'Business Problem',
+    problemTitle: 'Business Problem',
+    solutionLabel: 'Engineering Solution',
+    solutionTitle: 'Engineering Solution',
+    featuresLabel: 'Key Features',
+    featuresTitle: 'Key Features',
+    architectureLabel: 'System Architecture',
+    architectureTitle: 'System Architecture',
+    decisionsLabel: 'Engineering Decisions',
+    decisionsTitle: 'Engineering Decisions',
+    challengesLabel: 'Technical Challenges',
+    challengesTitle: 'Technical Challenges',
+    stackLabel: 'Technology Stack',
+    stackTitle: 'Technology Stack',
+    resultsLabel: 'Results & Lessons Learned',
+    resultsTitle: 'Results & Lessons Learned',
+    resultsSubhead: 'Verified Outcomes',
+    lessonsSubhead: 'Engineering Lessons',
+    nextProjectLabel: 'Next Project',
+    nextProjectTitle: 'Continue Exploring',
+    decisionContext: 'Context',
+    decisionConstraint: 'Constraint',
+    decisionChoice: 'Decision',
+    decisionReasoning: 'Reasoning',
+    decisionTradeoffs: 'Trade-offs',
+    decisionOutcome: 'Outcome',
+    challengeDifficulty: 'Why It Was Difficult',
+    challengeApproach: 'Approach',
+    challengeSolution: 'Solution',
+    challengeOutcome: 'Result',
     overviewKicker: '01 · Overview',
-    overviewTitle: 'Overview',
     problemKicker: '02 · Context',
-    problemTitle: 'Problem',
     solutionKicker: '03 · Approach',
-    solutionTitle: 'Solution',
     roleKicker: '04 · Role',
     roleTitle: 'Role',
     stackKicker: '05 · Stack',
-    stackTitle: 'Technology',
     featuresKicker: '06 · Product',
-    featuresTitle: 'Features',
-    architectureLabel: 'Architecture',
-    architectureTitle: 'Architecture',
-    challengesLabel: 'Challenges',
-    challengesTitle: 'Challenges',
     artifactsLabel: 'Artifacts',
     screenshotsTitle: 'Screenshots',
     backToAllProjects: 'Back to all projects',
     all: 'All',
-    viewImage: 'View image',
-    openInGallery: 'Open in gallery',
+    viewImage: 'Fullscreen',
+    openInGallery: 'Open in fullscreen gallery',
     closeGallery: 'Close gallery',
     previousImage: 'Previous image',
     nextImage: 'Next image',
     galleryThumbnails: 'Gallery thumbnails',
     imageGallery: 'image gallery',
+    swipeHint: 'Swipe or use arrow keys',
     switchLanguage: 'Switch to Arabic',
     telegram: 'Telegram',
     whatsapp: 'WhatsApp',
@@ -98,27 +179,56 @@ export const uiCopy = {
     github: 'GitHub',
   },
   ar: {
+    navFeatured: 'أبرز الأعمال',
+    navExperience: 'الخبرة',
     navProjects: 'المشاريع',
     navCourses: 'الدورات',
     navCertificates: 'الشهادات',
-    navExpertise: 'الخبرات',
+    navExpertise: 'الخبرات التقنية',
     navJourney: 'المسيرة',
     navAbout: 'نبذة عني',
     navOverview: 'نظرة عامة',
-    navSolution: 'الحل',
+    navPreview: 'معاينة المنتج',
+    navContribution: 'دوري ومساهمتي',
+    navSolution: 'الحل الهندسي',
     navFeatures: 'المزايا',
     navArchitecture: 'المعمارية',
+    navDecisions: 'القرارات الهندسية',
     siteNavigation: 'التنقل في الموقع',
     menu: 'القائمة',
     resume: 'السيرة الذاتية',
-    heroHeading: 'أبني برمجيات لـ',
-    heroAccent: ' منتجات SaaS وأنظمة الأعمال.',
+    heroKicker: 'مهندس برمجيات متخصص في الباك إند · مصر · عمل عن بُعد',
+    heroHeading: 'مهندس برمجيات متخصص في الباك إند باستخدام',
+    heroAccent: ' .NET، وواجهات API القابلة للتوسع، ومنصات SaaS متعددة المستأجرين.',
+    heroDeck:
+      'أحوّل متطلبات الأعمال إلى برمجيات جاهزة للإنتاج، بداية من تصميم قواعد البيانات وتطوير واجهات API وحتى النشر والبنية التحتية.',
+    viewWork: 'استعرض أعمالي',
     viewProjects: 'عرض المشاريع',
     downloadResume: 'تحميل السيرة الذاتية',
-    theWork: 'أعمالي',
-    projectsTitle: 'المشاريع',
-    projectsDeck: 'مشروع مميز في البداية، ثم بقية الأعمال مع إمكانية التصفية حسب النوع.',
-    awardsTitle: 'الإنجازات',
+    selectedWorkKicker: 'أعمال مختارة',
+    featuredProjectsTitle: 'المشاريع البارزة',
+    featuredProjectsDeck:
+      'أنظمة هندسية رئيسية بُنيت من البداية للنهاية — تبرز معمارية SaaS متعددة المستأجرين، ومنصات التعلم الإنتاجية، والذكاء الاصطناعي على الجهاز.',
+    myRoleLabel: 'دوري',
+    highlightsLabel: 'أبرز النقاط الهندسية',
+    techStackLabel: 'التقنيات الأساسية',
+    viewCaseStudy: 'عرض دراسة الحالة',
+    liveDemo: 'النسخة الحية',
+    watchDemo: 'مشاهدة العرض',
+    sourceCode: 'الكود المصدري',
+    experienceKicker: 'الخبرة المهنية والتعليم',
+    experienceTitle: 'الخبرة المهنية',
+    experienceDeck:
+      'تدريب عملي في تطوير الباك إند والـ Full-Stack بالتوازي مع دراسة علوم الحاسب وبناء أنظمة إنتاجية متكاملة.',
+    educationLabel: 'التعليم الأكاديمي',
+    careerMilestonesLabel: 'المحطات المهنية',
+    theWork: 'مشاريع أخرى',
+    projectsTitle: 'مشاريع أخرى',
+    projectsDeck: 'منصات ويب إضافية، وأنظمة أعمال لسطح المكتب، وتطبيقات وبوتات تيليجرام، ومشاريع Unity — قابلة للتصفية حسب النوع.',
+    showMoreProjects: 'عرض المزيد من المشاريع',
+    showFewerProjects: 'عرض مشاريع أقل',
+    awardsTitle: 'الجوائز والإنجازات',
+    awardsKicker: 'إنجازات وتكريمات',
     marsAwardEvent: 'تحدي ناسا لتطبيقات الفضاء 2026 · القاهرة',
     marsAwardResult: 'فوز محلي في القاهرة · ترشيح للتحكيم العالمي',
     marsAwardSummary: 'لعبة تعليمية ثلاثية الأبعاد يدير فيها الأطفال محطة على المريخ ويوازنون بين الطاقة والمياه والأكسجين والغذاء والحماية من الإشعاع.',
@@ -139,48 +249,81 @@ export const uiCopy = {
     credentialIssuer: 'الجهة المانحة',
     issuedDateLabel: 'تاريخ الإصدار',
     featured: 'مميز',
-    openCaseStudy: 'عرض تفاصيل المشروع',
-    capabilities: 'القدرات',
-    expertiseTitle: 'الخبرات الهندسية',
+    openCaseStudy: 'عرض دراسة الحالة',
+    capabilities: 'الخبرات التقنية',
+    expertiseTitle: 'الخبرات التقنية',
+    expertiseDeck: 'قدرات هندسية تركز على أنظمة الباك إند، ومعماريات SaaS، وبناء المنتجات البرمجية من البداية للنهاية.',
     theRecord: 'المسيرة',
     journeyTitle: 'رحلتي المهنية',
     contact: 'تواصل',
-    footerTitle: 'لنبن أنظمة يمكن الاعتماد عليها.',
+    footerTitle: 'لنبنِ أنظمة يمكن الاعتماد عليها.',
     footerDeck: 'متاح لفرص هندسة البرمجيات والعمل على منتجات SaaS وأنظمة الأعمال.',
     projectNotFound: 'المشروع غير موجود',
     backToProjects: 'العودة إلى المشاريع',
-    openLiveDemo: 'فتح النسخة الحية',
-    watchDemoVideo: 'مشاهدة فيديو العرض',
+    openLiveDemo: 'النسخة الحية',
+    watchDemoVideo: 'مشاهدة العرض',
     downloadApk: 'تحميل تطبيق أندرويد (APK)',
-    viewSource: 'عرض الكود المصدري',
-    noLinks: 'لا توجد نسخة عامة أو مستودع متاح — لقطات الشاشة فقط.',
+    viewSource: 'الكود المصدري',
+    noLinks: 'مستودع خاص — تفاصيل المعمارية والمنتج موضحة أدناه.',
+    metaRole: 'الدور',
+    metaYear: 'السنة',
+    metaStatus: 'الحالة',
+    metaCategory: 'التصنيف',
+    overviewLabel: 'نظرة عامة',
+    overviewTitle: 'نظرة عامة على المشروع',
+    previewLabel: 'معاينة المنتج',
+    previewTitle: 'معاينة المنتج',
+    contributionLabel: 'مساهمتي الهندسية',
+    contributionTitle: 'دوري ومساهمتي',
+    problemLabel: 'مشكلة الأعمال',
+    problemTitle: 'مشكلة الأعمال',
+    solutionLabel: 'الحل الهندسي',
+    solutionTitle: 'الحل الهندسي',
+    featuresLabel: 'المزايا الرئيسية',
+    featuresTitle: 'المزايا الرئيسية',
+    architectureLabel: 'معمارية النظام',
+    architectureTitle: 'معمارية النظام',
+    decisionsLabel: 'القرارات الهندسية',
+    decisionsTitle: 'القرارات الهندسية والمفاضلات',
+    challengesLabel: 'التحديات التقنية',
+    challengesTitle: 'التحديات التقنية',
+    stackLabel: 'التقنيات المستخدمة',
+    stackTitle: 'التقنيات المستخدمة',
+    resultsLabel: 'النتائج والدروس المستفادة',
+    resultsTitle: 'النتائج والدروس المستفادة',
+    resultsSubhead: 'النتائج الموثقة',
+    lessonsSubhead: 'الدروس الهندسية المستفادة',
+    nextProjectLabel: 'المشروع التالي',
+    nextProjectTitle: 'واصل الاستكشاف',
+    decisionContext: 'السياق',
+    decisionConstraint: 'القيد / المشكلة',
+    decisionChoice: 'القرار',
+    decisionReasoning: 'التبرير الهندسي',
+    decisionTradeoffs: 'المفاضلات',
+    decisionOutcome: 'النتيجة',
+    challengeDifficulty: 'لماذا كان صعبًا',
+    challengeApproach: 'المنهجية',
+    challengeSolution: 'الحل',
+    challengeOutcome: 'النتيجة',
     overviewKicker: '01 · نظرة عامة',
-    overviewTitle: 'نظرة عامة',
     problemKicker: '02 · السياق',
-    problemTitle: 'المشكلة',
     solutionKicker: '03 · المنهج',
-    solutionTitle: 'الحل',
     roleKicker: '04 · دوري',
     roleTitle: 'دوري',
     stackKicker: '05 · التقنيات',
-    stackTitle: 'التقنيات المستخدمة',
     featuresKicker: '06 · المنتج',
-    featuresTitle: 'المزايا',
-    architectureLabel: 'المعمارية',
-    architectureTitle: 'المعمارية',
-    challengesLabel: 'التحديات',
-    challengesTitle: 'التحديات',
     artifactsLabel: 'لقطات المشروع',
     screenshotsTitle: 'لقطات الشاشة',
     backToAllProjects: 'العودة إلى كل المشاريع',
     all: 'الكل',
-    viewImage: 'عرض الصورة',
-    openInGallery: 'فتح في المعرض',
+    viewImage: 'ملء الشاشة',
+    openInGallery: 'فتح في المعرض بملء الشاشة',
     closeGallery: 'إغلاق المعرض',
     previousImage: 'الصورة السابقة',
     nextImage: 'الصورة التالية',
     galleryThumbnails: 'صور المعرض المصغرة',
     imageGallery: 'معرض الصور',
+    swipeHint: 'اسحب أو استخدم الأسهم للتنقل',
     switchLanguage: 'التبديل إلى الإنجليزية',
     telegram: 'تيليجرام',
     whatsapp: 'واتساب',
@@ -241,6 +384,56 @@ export function getLocalizedExpertise(language: Language) {
   ]
 }
 
+export function getLocalizedExperience(language: Language): ExperienceItem[] {
+  if (language === 'en') return experience
+  return [
+    {
+      id: 'depi-dotnet',
+      role: 'متدرب تطوير ويب Full Stack بـ .NET',
+      organization: 'مبادرة رواد مصر الرقمية (DEPI)',
+      location: 'مصر · هجين',
+      period: 'أكتوبر 2024 – مايو 2025',
+      summary:
+        'إتمام برنامج تدريبي مكثف لمدة 6 أشهر في تطوير Full-Stack باستخدام ASP.NET Core Web API وEntity Framework Core وSQL Server والعمل الجماعي.',
+      highlights: [
+        'تصميم وبناء خدمات RESTful APIs ومخططات قواعد بيانات باستخدام ASP.NET Core وEF Core وSQL Server.',
+        'قيادة معمارية الباك إند وتنسيق الفريق في مشروع EventHub لحجز الفعاليات بمصادقة JWT وصلاحيات RBAC والتحقق عبر QR.',
+        'التعاون عبر Git وGitHub مع تقسيم منظم للمهام ومراجعة الكود.',
+        'الحصول على شهادة Full Stack .NET Web Developer من وزارة الاتصالات وتكنولوجيا المعلومات (MCIT).',
+      ],
+      technologies: ['C#', 'ASP.NET Core', 'Web API', 'EF Core', 'SQL Server', 'JWT', 'Git'],
+    },
+    {
+      id: 'mansoura-dtc',
+      role: 'متدرب تطوير ويب Full Stack',
+      organization: 'جامعة المنصورة (DTC)',
+      location: 'المنصورة، مصر · هجين',
+      period: 'يونيو 2024 – أكتوبر 2024',
+      summary:
+        'بناء وحدات CRUD وواجهات RESTful APIs وتطبيقات ويب متكاملة تربط قواعد البيانات العلائقية بواجهات أمامية حديثة.',
+      highlights: [
+        'تطوير وحدات CRUD وقواعد التحقق ونقاط نهاية RESTful API باستخدام Laravel وMySQL.',
+        'تطبيق بنية MVC وتكامل الواجهة الأمامية (React) مع الباك إند.',
+      ],
+      technologies: ['Laravel', 'MySQL', 'REST APIs', 'MVC', 'React'],
+    },
+  ]
+}
+
+export function getLocalizedEducation(language: Language): EducationItem {
+  if (language === 'en') return education
+  return {
+    degree: 'بكالوريوس علوم الحاسب (قيد الدراسة)',
+    institution: 'أكاديمية MET',
+    location: 'المنصورة، مصر',
+    period: 'التخرج المتوقع: 2027',
+    details: [
+      'المقررات الأساسية: الخوارزميات، هياكل البيانات، البرمجة كائنية التوجه (OOP)، ونظم قواعد البيانات.',
+      'مشاركة المعرفة التقنية من خلال مجموعات الدراسة ونشر دورات منظمة في علوم الحاسب والذكاء الاصطناعي على يوتيوب.',
+    ],
+  }
+}
+
 export function getLocalizedCareer(language: Language) {
   if (language === 'en') return career
   return [
@@ -257,6 +450,11 @@ export function getLocalizedCareer(language: Language) {
 
 interface ProjectTranslation {
   title?: string
+  productType?: string
+  status?: string
+  roleShort?: string
+  highlights?: string[]
+  previewBlueprint?: ProjectPreviewBlueprint
   summary: string
   detail: {
     overview: string
@@ -266,23 +464,92 @@ interface ProjectTranslation {
     architecture: string[]
     challenges: string[]
     features?: string[]
+    contributions?: ContributionGroup[]
+    featureGroups?: FeatureGroup[]
+    architectureDiagram?: ArchitectureDiagramData
+    decisions?: EngineeringDecision[]
+    structuredChallenges?: TechnicalChallenge[]
+    resultsAndLessons?: ResultsAndLessons
   }
 }
 
 const projectArabic: Record<string, ProjectTranslation> = {
   taqyeem: {
     title: 'تقييم',
+    productType: 'منصة SaaS متعددة المستأجرين للتقييم والاختبارات',
+    status: 'نظام متكامل جاهز للإنتاج',
+    roleShort: 'مهندس منتج وFull-Stack',
+    highlights: [
+      'معمارية متعددة المستأجرين وعزل صارم للبيانات',
+      'اختبارات محمية على أندرويد (Flutter + FLAG_SECURE)',
+      'إشعارات فورية عبر SignalR',
+      'خادم Teacher MCP لتسريع عمل المعلم بالذكاء الاصطناعي',
+      'نسخ احتياطي مستمر لقاعدة البيانات عبر pgBackRest إلى S3',
+    ],
+    previewBlueprint: {
+      eyebrow: 'طوبولوجيا النظام الموثقة',
+      title: 'منصة تقييم متعددة المستأجرين',
+      subtitle: 'مساحة ويب · تطبيق أندرويد محمي · خادم Teacher MCP',
+      layers: [
+        {
+          label: 'العملاء والواجهات',
+          items: ['Angular 22 RTL', 'تطبيق Flutter لأندرويد', 'بوابة ولي الأمر (/parent)', 'عملاء الذكاء الاصطناعي (MCP)'],
+        },
+        {
+          label: 'نواة التطبيق (.NET 10)',
+          items: ['عزل المستأجرين والمصادقة', 'بنوك الأسئلة والمعادلات', 'دورة حياة الاختبار والتصحيح', 'مركز SignalR الفوري'],
+        },
+        {
+          label: 'البيانات والتشغيل',
+          items: ['PostgreSQL + فهرس جلسات فريد', 'Caddy HTTPS تلقائي', 'Docker Compose', 'pgBackRest WAL → S3'],
+        },
+      ],
+      footerMeta: ['ASP.NET Core 10', 'PostgreSQL', 'Streamable HTTP MCP', 'FLAG_SECURE'],
+    },
     summary:
-      'منصة اختبارات وتقييم تعليمي عربية متعددة المستأجرين، تجمع بنوك الأسئلة والمعادلات الرياضية (KaTeX/MathLive)، ومراجعة أخطاء الطلاب، وبوابة أولياء الأمور، وخادم Teacher MCP للذكاء الاصطناعي، وتطبيق أندرويد مرافق للاختبارات المحمية.',
+      'منصة اختبارات وتقييم تعليمي عربية متعددة المستأجرين، تمكّن المعلمين من إدارة بنوك الأسئلة ونشر الاختبارات ومتابعة أداء الطلاب وتقديم اختبارات محمية على أندرويد.',
     detail: {
       overview:
         'تقييم منصة SaaS عربية متكاملة ومتعددة المستأجرين لإدارة الاختبارات التعليمية، تخدم المعلمين والطلاب وأولياء الأمور ومديري المنصة. تجمع بين بناء بنوك الأسئلة وإدارة دورة حياة الاختبار والتصحيح والتحليلات التلقائية، وتدريب الطالب على أخطائه، وربط أدوات الذكاء الاصطناعي عبر خادم Teacher MCP بصلاحيات محددة، وتطبيق أندرويد مخصص للاختبارات المحمية.',
       problem:
-        'يحتاج المعلمون إلى منصة تقييم عربية RTL موثوقة تدعم كتابة المعادلات الرياضية والكيميائية، واستيراد الأسئلة عبر CSV، وسياسات مرنة للتصحيح وإظهار النتائج، ومتابعة ولي الأمر، وتقديم اختبارات محمية — مع الحفاظ على عزل تام بين المستأجرين وجاهزية عالية للإنتاج.',
+        'يحتاج المعلمون في الاختبارات العربية إلى أدوات مترابطة لكتابة المعادلات الرياضية والكيميائية، وتنظيم بنوك الأسئلة حسب الصفوف، وتوزيع اختبارات موقوتة، ومشاركة التقدم مع أولياء الأمور، وتقليل تصوير الشاشة على الهاتف — مع ضمان عزل تام بين مساحة كل معلم.',
       solution:
         'باك إند متعدد المستأجرين بـ ASP.NET Core 10 وPostgreSQL مع واجهة Angular 22 وإشعارات فورية عبر SignalR، وخادم Streamable HTTP MCP بدون حالة لتسريع عمل المعلم بالذكاء الاصطناعي، وتطبيق Flutter مرافق لأندرويد يعتمد على تذاكر انتقال مشفرة قصيرة العمر وFLAG_SECURE للاختبارات المحمية — مع نشر إنتاجي بـ Docker Compose خلف Caddy ونسخ احتياطي مستمر عبر pgBackRest إلى S3.',
       role:
         'مهندس منتج وFull-Stack: صممت وبنيت معمارية الباك إند متعددة المستأجرين بـ .NET 10، ومخطط قاعدة بيانات PostgreSQL، وأنظمة المصادقة والتفويض، وخادم Teacher MCP، وواجهة Angular 22 العربية، وتطبيق Flutter للأندرويد، وبنية النشر الإنتاجية.',
+      contributions: [
+        {
+          area: 'هندسة الباك إند والمعمارية',
+          items: [
+            'تصميم وبناء ASP.NET Core 10 API متعددة المستأجرين تعزل تدفقات مديري المنصة والمعلمين والطلاب وأولياء الأمور.',
+            'تنفيذ ثلاث واجهات مصادقة منفصلة: جلسات Web JWT، ورموز Teacher MCP Bearer قابلة للإلغاء، وجلسات MobileExam المعزولة.',
+            'بناء خادم Streamable HTTP MCP بدون حالة لتمكين أدوات الذكاء الاصطناعي من إدارة الأسئلة والاختبارات ضمن صلاحيات المعلم.',
+            'إضافة الإشعارات الفورية وإعلانات المنصة عبر SignalR.',
+          ],
+        },
+        {
+          area: 'تصميم قاعدة البيانات والموثوقية',
+          items: [
+            'تصميم مخطط PostgreSQL لبنوك الأسئلة والمجلدات والوسوم والاختبارات المنشورة والمحاولات وأكواد استعلام ولي الأمر.',
+            'ضمان جلسة اختبار محمية نشطة واحدة بأمان ضد التزامن عبر فهرس فريد مصفى وتذاكر SHA-256 صالحة لـ 60 ثانية.',
+            'إعداد أرشفة WAL مستمرة واستعادة لقاعدة PostgreSQL على S3 عبر pgBackRest.',
+          ],
+        },
+        {
+          area: 'تطوير الويب والموبايل',
+          items: [
+            'بناء واجهة Angular 22 عربية RTL مع نظام Design Tokens موحد وتحرير معادلات MathLive وKaTeX وmhchem ثنائي الاتجاه.',
+            'تطوير تطبيق Flutter للأندرويد للاختبارات المحمية بربط HTTPS App Links وQR وFLAG_SECURE.',
+          ],
+        },
+        {
+          area: 'البنية التحتية والتحقق',
+          items: [
+            'تجهيز نشر Docker Compose بحاويات غير جذرية وشبكة داخلية لقاعدة البيانات وخادم Caddy بـ HTTPS تلقائي.',
+            'إضافة اختبارات Playwright البصرية والشاملة للتدفقات الأساسية.',
+          ],
+        },
+      ],
       features: [
         'مساحات عمل متعددة المستأجرين للمعلمين مع تسجيل ذاتي وفترة تجريبية وإدارة المستأجرين من مديري المنصة',
         'بنوك أسئلة مرتبطة بالصفوف الدراسية، ومجلدات، ووسوم، ومستويات صعوبة، ومعاينة/استيراد CSV، وتوليد اختبارات تلقائي بالتصفية',
@@ -294,6 +561,32 @@ const projectArabic: Record<string, ProjectTranslation> = {
         'وضع الاختبار المحمي عبر تطبيق Flutter للأندرويد مع FLAG_SECURE وتذاكر انتقال صالحة لـ 60 ثانية (SHA-256) وجلسات MobileExam معزولة',
         'إشعارات فورية عبر SignalR مع تحكم مستقل في صندوق الإشعارات والجدولة وإعلانات المنصة',
       ],
+      featureGroups: [
+        {
+          group: 'تعدد المستأجرين وبنوك الأسئلة',
+          items: [
+            'مساحات عمل للمعلمين مع تسجيل ذاتي وفترة تجريبية وإدارة كاملة من مديري المنصة.',
+            'بنوك أسئلة مرتبطة بالصفوف ومجلدات ووسوم ومستويات صعوبة واستيراد CSV وتوليد اختبارات بالتصفية.',
+            'تحرير وعرض المعادلات الرياضية والكيميائية بـ MathLive وKaTeX وLaTeX وmhchem.',
+          ],
+        },
+        {
+          group: 'دورة حياة الاختبار والتحليلات',
+          items: [
+            'جدولة، مؤقت يفرضه الخادم، خلط الأسئلة والخيارات، سياسات إظهار النتائج، والمشاركة عبر رابط أو كود أو QR.',
+            'تصحيح تلقائي، وتحليلات دقة الأسئلة، وتصدير CSV متوافق مع Excel، ووضع تدريب الطالب على أخطائه.',
+            'بوابة ولي الأمر (/parent) بأكواد استعلام قابلة للتدوير تحترم سياسات إعلان الدرجات.',
+          ],
+        },
+        {
+          group: 'الاختبارات المحمية وتكامل الذكاء الاصطناعي',
+          items: [
+            'تطبيق Flutter للأندرويد بـ FLAG_SECURE وApp Links وQR وتذاكر استخدام واحد صالحة لـ 60 ثانية.',
+            'خادم Streamable HTTP Teacher MCP برموز Bearer قابلة للإلغاء لتسريع عمل المعلم.',
+            'إشعارات فورية عبر SignalR وإعلانات على مستوى المنصة.',
+          ],
+        },
+      ],
       architecture: [
         'واجهة ASP.NET Core 10 API متعددة المستأجرين بعزل كامل للأدوار والمستأجرين عبر مديري المنصة والمعلمين والطلاب وأولياء الأمور',
         'تطبيق Angular 22 عربي RTL مع نظام Design Tokens موحد ومحرر معادلات KaTeX/MathLive وعميل SignalR',
@@ -301,18 +594,145 @@ const projectArabic: Record<string, ProjectTranslation> = {
         'تطبيق Flutter لأندرويد يعتمد على HTTPS App Links وQR وتذاكر استخدام واحد وفهرس فريد للجلسات النشطة في PostgreSQL',
         'نشر Docker Compose إنتاجي خلف Caddy بـ HTTPS تلقائي مع أرشفة WAL مستمرة لـ PostgreSQL على S3 عبر pgBackRest',
       ],
+      architectureDiagram: {
+        summary:
+          'أربع واجهات دخول تتصل بواجهة ASP.NET Core 10 API متعددة المستأجرين خلف Caddy، مدعومة بقاعدة PostgreSQL وأرشفة WAL مستمرة إلى S3.',
+        layers: [
+          {
+            label: 'واجهات العملاء',
+            nodes: [
+              { name: 'تطبيق الويب Angular 22', detail: 'واجهة عربية RTL، محرر KaTeX/MathLive، وصندوق إشعارات SignalR', badge: 'ويب' },
+              { name: 'تطبيق Flutter لأندرويد', detail: 'وضع الاختبار المحمي، FLAG_SECURE، App Links والانتقال عبر QR', badge: 'موبايل' },
+              { name: 'عملاء Teacher MCP', detail: 'أتمتة مهام المعلم عبر Streamable HTTP MCP بدون حالة', badge: 'MCP' },
+            ],
+          },
+          {
+            label: 'البوابة ونواة الـ API',
+            nodes: [
+              { name: 'Caddy Reverse Proxy', detail: 'شهادات HTTPS تلقائية وتوجيه للخدمات داخل الحاويات', badge: 'حافة' },
+              { name: 'ASP.NET Core 10 API', detail: 'عزل المستأجرين، مصادقة Web JWT وMCP وMobileExam، ومنطق الاختبارات', badge: 'باك إند' },
+              { name: 'SignalR Hub', detail: 'إشعارات فورية وإعلانات مجدولة للمنصة', badge: 'فوري' },
+            ],
+          },
+          {
+            label: 'التخزين والاستعادة',
+            nodes: [
+              { name: 'PostgreSQL', detail: 'قاعدة بيانات علائقية معزولة بالمستأجر وفهرس فريد للجلسات المحمية النشطة', badge: 'بيانات' },
+              { name: 'pgBackRest → S3', detail: 'أرشفة WAL مستمرة ونسخ احتياطي تلقائي للاستعادة', badge: 'استعادة' },
+            ],
+          },
+        ],
+      },
+      decisions: [
+        {
+          title: 'فصل أنظمة المصادقة بين الويب وTeacher MCP والاختبارات المحمية',
+          context: 'تخدم المنصة عمل المعلم على الويب، وأدوات الذكاء الاصطناعي عبر MCP، وجلسات الاختبار المحمية على أندرويد.',
+          constraint: 'إعادة استخدام رموز Web JWT لكل القنوات يزيد نطاق الخطر ويعقّد إلغاء الصلاحيات.',
+          decision: 'فصل المصادقة إلى Web JWT ورموز Teacher MCP Bearer قابلة للإلغاء وجلسات MobileExam معزولة تُستبدل بتذاكر SHA-256 صالحة لـ 60 ثانية.',
+          reasoning: 'يحصل كل عميل على أقل صلاحيات ومدة زمنية لازمة، ويمكن للمعلم إلغاء رمز الذكاء الاصطناعي دون إنهاء جلسته.',
+          tradeoffs: 'يتطلب إدارة عدة مخططات مصادقة وسياسات تفويض واضحة داخل ASP.NET Core.',
+          outcome: 'حدود واضحة ومستقلة للمستأجرين والأدوار عبر كل القنوات.',
+        },
+        {
+          title: 'فرض جلسة اختبار محمية واحدة على مستوى قاعدة البيانات',
+          context: 'ينتقل الطالب من الويب أو QR إلى تطبيق Flutter لأندرويد لأداء الاختبار المحمي.',
+          constraint: 'طلبات الاستبدال المتزامنة أو انقطاع الشبكة قد تسبب جلسات مكررة أو فقدان إجابات.',
+          decision: 'الجمع بين تذاكر انتقال أحادية الاستخدام وفهرس فريد مصفى في PostgreSQL للجلسات النشطة مع إبقاء الموعد النهائي بيد الخادم.',
+          reasoning: 'فرض التفرد داخل قاعدة البيانات يمنع حالات التزامن التي لا تكشفها الفحوصات في الذاكرة.',
+          tradeoffs: 'تتطلب تدفقات الاستعادة معالجة صريحة لحالات التعارض واستئناف المحاولة السارية.',
+        },
+        {
+          title: 'خادم Streamable HTTP MCP بدون حالة لمهام المعلم',
+          context: 'يقضي المعلمون وقتًا طويلًا في إعداد الأسئلة وتنظيم البنوك ومراجعة تحليلات الاختبارات.',
+          constraint: 'توفير تكامل ذكاء اصطناعي دون الارتباط بمزود واحد أو الاحتفاظ بجلسات ثابتة على الخادم.',
+          decision: 'توفير نقطة نهاية Streamable HTTP MCP بدون حالة محمية برموز Bearer مخصصة للمعلم.',
+          reasoning: 'الطبيعة عديمة الحالة تناسب الحاويات وتسمح لأي عميل MCP متوافق بالعمل داخل حدود مستأجر المعلم فقط.',
+          tradeoffs: 'يتطلب التحقق من نطاق المستأجر والصلاحيات في كل استدعاء أداة.',
+        },
+        {
+          title: 'أرشفة WAL مستمرة لقاعدة PostgreSQL عبر pgBackRest إلى S3',
+          context: 'بنوك الأسئلة والاختبارات المنشورة وسجلات درجات الطلاب بيانات أساسية لا تكفي معها النسخ اليدوية.',
+          constraint: 'الحاجة لاستعادة موثوقة ومؤتمتة ضمن نشر Docker Compose دون تعقيد تشغيلي مفرط.',
+          decision: 'دمج pgBackRest بأرشفة WAL مستمرة إلى S3 مع حاويات غير جذرية وشبكة داخلية لقاعدة البيانات.',
+          reasoning: 'تقلل أرشفة WAL نافذة فقدان البيانات المحتملة وتبقي النسخ الاحتياطية خارج الخادم.',
+          tradeoffs: 'تضيف إعداد النسخ وإدارة المفاتيح واختبار الاستعادة كمسؤولية تشغيلية مستمرة.',
+        },
+      ],
+      structuredChallenges: [
+        {
+          title: 'عزل المستأجرين والصلاحيات عبر عدة أسطح مصادقة',
+          difficulty: 'يجب أن تبقى حدود المستأجر والأدوار صارمة عبر أربعة أدوار وثلاث آليات مصادقة مختلفة.',
+          approach: 'توحيد استخراج سياق المستأجر وتطبيق سياسات تفويض محددة لكل مجموعة نقاط نهاية.',
+          solution: 'فرض فحوصات المستأجر والدور عبر تدفقات الإدارة والمعلم والطالب وولي الأمر، بما يشمل أكواد الاستعلام القابلة للتدوير.',
+          outcome: 'عزل ثابت ومتسق عبر الويب وبوابة ولي الأمر وأدوات MCP وتطبيق الموبايل.',
+        },
+        {
+          title: 'استبدال تذاكر الاختبار المحمي واستعادة الجلسة بأمان ضد التزامن',
+          difficulty: 'الانتقال من المتصفح إلى تطبيق أندرويد على شبكات غير مستقرة قد يعرض الجلسة للتكرار أو فقدان الإجابات.',
+          approach: 'اعتماد الخادم وPostgreSQL كمصدر الحقيقة الوحيد للمواعيد النهائية وحالة الجلسة.',
+          solution: 'الجمع بين تذاكر SHA-256 صالحة لـ 60 ثانية وفهرس فريد مصفى في PostgreSQL وحفظ تدريجي للإجابات.',
+          outcome: 'انتقال آمن ضد التزامن مع الحفاظ على إجابات الطالب والموعد النهائي.',
+        },
+        {
+          title: 'تناسق واجهة RTL العربية مع المعادلات العلمية LTR',
+          difficulty: 'تُقرأ معادلات LaTeX وmhchem من اليسار لليمين داخل نص عربي RTL مما يربك المحاذاة والمؤشر.',
+          approach: 'عزل مناطق تحرير وعرض المعادلات باتجاه صريح وتوحيد Design Tokens.',
+          solution: 'دمج MathLive وKaTeX وmhchem في واجهة Angular 22 مع التحقق البصري عبر Playwright.',
+          outcome: 'تجربة واضحة للمعلمين والطلاب في تحرير وعرض الاختبارات العلمية بالعربية.',
+        },
+      ],
       challenges: [
         'فرض عزل صارم للمستأجرين والصلاحيات عبر رموز JWT للويب ورموز Teacher MCP وجلسات MobileExam المنفصلة',
         'تصميم استبدال تذاكر الاختبار المحمي واستعادة الجلسة بأمان ضد التزامن دون فقدان إجابات الطالب أو الموعد النهائي على الخادم',
         'دعم تجربة RTL عربية متقنة جنبًا إلى جنب مع المعادلات الرياضية والكيميائية (LTR) عبر KaTeX وMathLive',
         'تأمين بيئة الإنتاج بحاويات غير جذرية وشبكة داخلية لقاعدة البيانات ونسخ احتياطي تلقائي بـ pgBackRest واختبارات Playwright',
       ],
+      resultsAndLessons: {
+        results: [
+          'إنجاز منصة تقييم متعددة المستأجرين تجمع ويب Angular 22 وباك إند ASP.NET Core 10 وتطبيق Flutter لأندرويد وخادم Streamable HTTP MCP.',
+          'تأمين النشر بحاويات Docker غير جذرية وCaddy HTTPS تلقائي وشبكة داخلية لقاعدة البيانات وpgBackRest على S3 واختبارات Playwright.',
+        ],
+        lessons: [
+          'فصل مخططات المصادقة لكل نوع عميل يجعل حدود الأمان أوضح وأسهل للمراجعة عند إضافة قنوات جديدة مثل MCP أو الموبايل.',
+          'فرض القيود الحرجة — مثل الجلسة النشطة الواحدة — داخل PostgreSQL يزيل فئات كاملة من أخطاء التزامن.',
+        ],
+      },
     },
   },
   nabra: {
     title: 'نبرة',
+    productType: 'تطبيق أندرويد للذكاء الاصطناعي بدون إنترنت',
+    status: 'مفتوح المصدر · APK يعمل دون إنترنت',
+    roleShort: 'مهندس تعلم آلي وتطبيقات موبايل',
+    highlights: [
+      'استدلال محلي 100% على الجهاز دون أي إذن للإنترنت',
+      'دمج CAM++ (75%) وResNet34 (25%) للتعرف على 31 قارئًا',
+      'نموذج INT8 Conformer-CTC للقرآن (34.41 MiB) عبر Sherpa ONNX',
+      'تطبيع حتمي ومحاذاة Smith-Waterman أمام المصحف العثماني',
+      'تنسيق متتابع داخل Dart Isolates للحفاظ على سلاسة الهاتف',
+    ],
+    previewBlueprint: {
+      eyebrow: 'مسار الاستدلال المحلي الموثق',
+      title: 'ذكاء اصطناعي قرآني ثنائي المحرك بدون إنترنت',
+      subtitle: 'تنفيذ محلي 100% · بدون خادم سحابي · Flutter وKotlin',
+      layers: [
+        {
+          label: 'التقاط الصوت وفك الترميز الأصلي (Kotlin)',
+          items: ['تسجيل ميكروفون 10 ثوانٍ', 'استيراد صوت وفيديو', 'Android Share Sheet', 'فك ترميز 16 kHz Mono PCM'],
+        },
+        {
+          label: 'المحرك الأول — التعرّف على القارئ (Dart Isolate)',
+          items: ['3D-Speaker CAM++ (75%)', 'WeSpeaker ResNet34 (25%)', 'دمج موزون 768 بُعدًا', 'Float16 OvR RBF-SVM (QSVM v3)'],
+        },
+        {
+          label: 'المحرك الثاني — محاذاة الآيات (Dart Isolate)',
+          items: ['INT8 Conformer-CTC (34.41 MiB)', 'فهرس معكوس n-gram', 'محاذاة Smith-Waterman', 'المصحف العثماني (6,236 آية)'],
+        },
+      ],
+      footerMeta: ['دقة 89.83% (31 قارئًا)', '87.88% Macro-F1', 'Sherpa ONNX CPU', '114 سورة'],
+    },
     summary:
-      'تطبيق أندرويد يعمل بدون إنترنت بالكامل للتعرّف على قارئ القرآن الكريم (CAM++ + ResNet34 + RBF-SVM) والسورة والآيات المتلوة (Conformer-CTC + Smith-Waterman) محليًا على الجهاز عبر Sherpa ONNX وFlutter.',
+      'تطبيق أندرويد يعمل بدون إنترنت بالكامل للتعرّف على قارئ القرآن الكريم والسورة والآيات المتلوة محليًا على الجهاز عبر تضمينات المتحدثين والتعرف الصوتي INT8 ومحاذاة المصحف.',
     detail: {
       overview:
         'نبرة هو مشروع تعلم آلي تطبيقي وتطبيق أندرويد عربي يعمل بالكامل دون إنترنت للإجابة عن سؤال بسيط: من هو القارئ، وما السورة والآيات التي يتلوها؟ يجمع التطبيق بين تضمينات المتحدثين المدربة مسبقًا، وتعلم الآلة الكلاسيكي، والتعرف الصوتي المخصص للقرآن، ومحاذاة السلاسل النصية على الجهاز مباشرة دون الحاجة إلى خادم أو اتصال بالإنترنت.',
@@ -322,6 +742,31 @@ const projectArabic: Record<string, ProjectTranslation> = {
         'معمارية استدلال ثنائية تعمل محليًا وبشكل متتابع داخل Dart Isolates في الخلفية عبر Sherpa ONNX: دمج موزون ومطبّع L2 لتضمينات CAM++ (75%) وResNet34 (25%) مع مصنف OvR RBF-SVM مصدّر بصيغة QSVM v3 مدمجة (float16)، إلى جانب نموذج Conformer-CTC INT8 للتعرف الصوتي القرآني وفهرس معكوس ومحاذاة Smith-Waterman أمام المصحف العثماني الموثق.',
       role:
         'مهندس تعلم آلي وتطبيقات موبايل: بنيت خط تدريب وتقييم التعرف على القراء بـ Python، وصدّرت مصنف SVM المدمج ليعمل مباشرة بـ Dart، وقارنت بين نماذج Tiny وSmall INT8 للتعرف على القرآن، وصممت محرك التطبيع ومحاذاة Smith-Waterman، وطورت تطبيق Flutter وKotlin العربي بالكامل بدون إنترنت.',
+      contributions: [
+        {
+          area: 'هندسة الذكاء الاصطناعي وتعلم الآلة',
+          items: [
+            'بناء خط تدريب وتقييم Python لـ 31 قارئًا مع إزالة التكرارات وتنقية الملفات الخاطئة ومحاكاة الميكروفون والصدى.',
+            'تصميم دمج موزون بـ 768 بُعدًا بين CAM++ (75%) وResNet34 (25%) ومصنف OvR RBF-SVM بدقة 89.83% وMacro-F1 بنسبة 87.88% مع رفض القراء غير المعروفين.',
+            'تصدير مصنف scikit-learn OvR RBF-SVM إلى صيغة ثنائية float16 QSVM v3 وتنفيذ حسابه مباشرة بلغة Dart.',
+            'مقارنة نماذج Tiny وSmall INT8 Conformer-CTC للقرآن (34.41 MiB) لتشغيلها محليًا على المعالج عبر Sherpa ONNX.',
+          ],
+        },
+        {
+          area: 'الخوارزميات ومحاذاة النص القرآني',
+          items: [
+            'تصميم تطبيع حتمي للنص القرآني، وفهرس معكوس للكلمات والثنائيات والثلاثيات، ومحاذاة Smith-Waterman عبر 114 سورة (6,236 آية).',
+            'التعامل مع الآيات الجزئية ونطاقات الآيات والبسملة والمقاطع المكررة ورفض المقاطع غير القرآنية دون عرض نص ASR الخام.',
+          ],
+        },
+        {
+          area: 'تطوير الموبايل (Flutter وKotlin)',
+          items: [
+            'تنفيذ فك ترميز صوتي أصلي بـ Kotlin لتحويل الميكروفون والصوت والفيديو والوسائط المشتركة إلى 16 kHz mono PCM.',
+            'تنسيق التشغيل المتتابع داخل Dart Isolates لتقليل التنافس على المعالج والذاكرة والحفاظ على استجابة الواجهة العربية RTL.',
+          ],
+        },
+      ],
       features: [
         'تعرّف محلي بالكامل على الجهاز بنسبة 100% دون الحاجة لأذونات إنترنت أو API سحابي',
         'التعرّف على 31 قارئًا مسجلًا (بدقة تصنيف 89.83% وMacro-F1 بنسبة 87.88%) مع رفض التوقعات منخفضة الثقة للقراء غير المعروفين',
@@ -332,6 +777,29 @@ const projectArabic: Record<string, ProjectTranslation> = {
         'سجل محلي للنتائج السابقة والمراجع القرآنية يُعرض فورًا دون إعادة تشغيل الاستدلال',
         'واجهة عربية RTL متكاملة بخط Cairo للواجهة وخط Amiri للقرآن مع دعم الوضع الفاتح والداكن',
       ],
+      featureGroups: [
+        {
+          group: 'التعرّف على القارئ بدون إنترنت',
+          items: [
+            'تشغيل محلي 100% على الجهاز دون أي إذن للإنترنت أو خادم سحابي.',
+            'التعرف على 31 قارئًا (دقة 89.83% وMacro-F1 بنسبة 87.88%) مع عتبة رفض للقراء غير المسجلين.',
+          ],
+        },
+        {
+          group: 'تحديد السورة والآيات',
+          items: [
+            'مطابقة الآيات الجزئية ونطاقات الآيات المتتالية عبر 114 سورة (6,236 آية).',
+            'عرض النص العثماني الموثق بدلًا من مخرجات ASR الخام، مع توضيح المقاطع المكررة دون تخمين خاطئ.',
+          ],
+        },
+        {
+          group: 'تجربة الهاتف والتقاط الوسائط',
+          items: [
+            'تسجيل 10 ثوانٍ بالميكروفون، واستيراد الصوت والفيديو، والمشاركة عبر Android Share Sheet.',
+            'سجل محلي للنتائج السابقة وواجهة عربية RTL بخطي Cairo وAmiri ووضعين فاتح وداكن.',
+          ],
+        },
+      ],
       architecture: [
         'فك ترميز صوتي أصلي على أندرويد لتحويل تسجيلات الميكروفون والصوت والفيديو والوسائط المشتركة إلى 16 kHz mono PCM',
         'محرك القارئ: دمج موزون بـ 768 بُعدًا من 3D-Speaker CAM++ (75%) وWeSpeaker ResNet34 (25%) وتصنيفه عبر OvR RBF-SVM بصيغة float16 في Dart مع عتبة رفض',
@@ -339,28 +807,263 @@ const projectArabic: Record<string, ProjectTranslation> = {
         'تطبيع حتمي للنص القرآني، وفهرس معكوس للكلمات والثنائيات والثلاثيات، ومحاذاة محلية بخوارزمية Smith-Waterman',
         'تنسيق متتابع داخل Dart Isolates في الخلفية لدمج نتائج المحركين المستقلين في واجهة موحدة وسجل محلي',
       ],
+      architectureDiagram: {
+        summary:
+          'يقوم فك الترميز الأصلي في Kotlin بتمرير صوت 16 kHz mono PCM إلى محركين متتابعين داخل Dart Isolates لتشغيل Sherpa ONNX وتصنيف SVM ومحاذاة المصحف العثماني.',
+        layers: [
+          {
+            label: 'إدخال الصوت وفك الترميز (Kotlin)',
+            nodes: [
+              { name: 'مصادر الصوت', detail: 'ميكروفون 10 ثوانٍ، ملفات صوت/فيديو، وAndroid Share Sheet', badge: 'إدخال' },
+              { name: 'محول PCM أصلي', detail: 'تحويل كل الوسائط محليًا إلى 16 kHz mono PCM', badge: 'Kotlin' },
+            ],
+          },
+          {
+            label: 'استدلال متتابع في الخلفية (Dart Isolates)',
+            nodes: [
+              { name: 'محرك القارئ', detail: 'دمج CAM++ (75%) وResNet34 (25%) ثم تصنيف float16 OvR RBF-SVM بـ Dart', badge: 'Isolate 1' },
+              { name: 'محرك التفريغ القرآني', detail: 'نموذج INT8 Conformer-CTC بحجم 34.41 MiB عبر Sherpa ONNX', badge: 'Isolate 2' },
+            ],
+          },
+          {
+            label: 'التحقق والعرض المحلي',
+            nodes: [
+              { name: 'محرك المحاذاة النصية', detail: 'تطبيع حتمي، فهرس n-gram، ومحاذاة Smith-Waterman أمام 6,236 آية', badge: 'المصحف' },
+              { name: 'واجهة Flutter والسجل', detail: 'دمج القارئ والنص العثماني الموثق مع سجل محلي فوري', badge: 'تطبيق' },
+            ],
+          },
+        ],
+      },
+      decisions: [
+        {
+          title: 'استدلال محلي 100% بدون إنترنت بدلًا من الخدمات السحابية',
+          context: 'يحتاج المستخدم للتعرف على التلاوة من مقطع قصير أو ميكروفون دون الاعتماد على اتصال بالإنترنت أو خوادم.',
+          constraint: 'ذاكرة ومعالج الهاتف محدودان مقارنة بالخوادم ويجب إبقاء حجم التطبيق عمليًا.',
+          decision: 'تشغيل استخراج تضمينات المتحدثين والتعرف الصوتي INT8 Conformer-CTC محليًا عبر Sherpa ONNX بدون إذن إنترنت.',
+          reasoning: 'يلغي زمن الاستجابة الشبكي وتكاليف السحابة ويضمن خصوصية كاملة وعملًا دائمًا بدون اتصال.',
+          tradeoffs: 'يتطلب تكميم INT8 وتصديرًا مضغوطًا وتنفيذًا متتابعًا لتجنب استهلاك الذاكرة القصوى.',
+          outcome: 'تطبيق أندرويد مستقل بالكامل يعمل دون اتصال.',
+        },
+        {
+          title: 'تصدير ثنائي مضغوط QSVM v3 بـ float16 مع حساب أصلي في Dart',
+          context: 'دُرّب مصنف OvR RBF-SVM على تضمينات مدمجة بـ 768 بُعدًا باستخدام scikit-learn في Python.',
+          constraint: 'تضمين بيئة Python داخل تطبيق أندرويد غير عملي، وأوزان float32 تزيد الحجم.',
+          decision: 'تصدير المصنف إلى صيغة ثنائية مدمجة QSVM v3 بـ float16 وكتابة محرك RBF مباشرة بـ Dart.',
+          reasoning: 'يزيل الاعتماد على Python ويبقي حجم متجهات الدعم صغيرًا وسريع الحساب على الجهاز.',
+          tradeoffs: 'يتطلب صيانة صيغة ثنائية مخصصة والتحقق من تطابق النتائج الرقمية بين Python وDart.',
+          outcome: 'دقة 89.83% وMacro-F1 بنسبة 87.88% عبر 31 قارئًا محليًا على الجهاز.',
+        },
+        {
+          title: 'محاذاة مخرجات ASR أمام النص القرآني العثماني الموثق',
+          context: 'تنتج نماذج التعرف الصوتي أخطاء إملائية أو صوتية طفيفة خاصة في التسجيلات المحيطة.',
+          constraint: 'عرض مخرجات ASR الخام للقرآن الكريم غير مقبول لأن أي خطأ حرفي يخل بصحة الآية.',
+          decision: 'تمرير النص المفرّغ عبر تطبيع حتمي وفهرس n-gram ومحاذاة Smith-Waterman لاسترجاع النص العثماني الموثق.',
+          reasoning: 'يضمن عرض نص قرآني موثق دائمًا مع التسامح مع الآيات الجزئية والبسملة وضوضاء ASR.',
+          tradeoffs: 'العبارات المكررة في أكثر من سورة تبقى ملتبسة ويجب عرضها بوضوح دون فرض موضع واحد.',
+        },
+      ],
+      structuredChallenges: [
+        {
+          title: 'تقليل التنافس على المعالج واستهلاك الذاكرة القصوى على الهاتف',
+          difficulty: 'تشغيل نموذجي تضمين المتحدث ونموذج Conformer-CTC معًا يسبب بطء الواجهة وارتفاع استهلاك الذاكرة.',
+          approach: 'فصل المحركين وإبعادهما تمامًا عن خيط الواجهة الرئيسي.',
+          solution: 'تنسيق تشغيل محرك القارئ ثم محرك الآيات بالتتابع داخل Dart Isolates في الخلفية.',
+          outcome: 'واجهة سلسة أثناء الاستدلال واستهلاك ذاكرة منضبط على أجهزة أندرويد.',
+        },
+        {
+          title: 'التعامل مع الآيات الجزئية وأخطاء التفريغ والعبارات المكررة',
+          difficulty: 'التسجيلات القصيرة قد تبدأ من منتصف آية أو تحتوي بسملة أو أخطاء تفريغ أو آيات متكررة.',
+          approach: 'استرجاع المرشحين ثم استخدام محاذاة محلية تتحمل الفجوات بدل المطابقة الحرفية.',
+          solution: 'تطبيع عربي حتمي وفهرس معكوس ومحاذاة Smith-Waterman مع كشف الالتباس ورفض غير القرآن.',
+          outcome: 'تحديد دقيق للمقاطع عبر 114 سورة (6,236 آية) دون فرض مواضع خاطئة.',
+        },
+        {
+          title: 'منع تسرب البيانات أثناء تدريب نماذج القراء',
+          difficulty: 'التسجيلات المكررة أو المصنفة خطأً أو عالية النقاء ترفع دقة الاختبار بشكل مضلل.',
+          approach: 'تنظيف البيانات قبل التقسيم ومحاكاة ظروف التسجيل الواقعية.',
+          solution: 'إزالة التكرارات وتنقية الملفات الخاطئة وتطبيق محاكاة الميكروفون والصدى في خط التدريب.',
+          outcome: 'تعميم موثوق على تسجيلات الهاتف الحقيقية ومقاطع الوسائط المشتركة.',
+        },
+      ],
       challenges: [
         'تقليل التنافس على المعالج واستهلاك الذاكرة القصوى على الهاتف عبر تشغيل محركي الاستدلال بشكل متتابع بعيدًا عن خيط الواجهة',
         'تصدير نموذج scikit-learn OvR RBF-SVM إلى صيغة ثنائية مدمجة QSVM v3 بـ float16 مع حساب النتيجة مباشرة بـ Dart',
         'التسامح مع أخطاء التفريغ الصوتي والآيات غير المكتملة والبسملة والعبارات المكررة مع رفض المقاطع غير القرآنية',
         'منع تسرب البيانات أثناء تدريب نماذج القراء عبر إزالة التكرارات وتنقية الملفات الخاطئة ومحاكاة الميكروفون والصدى',
       ],
+      resultsAndLessons: {
+        results: [
+          'تحقيق دقة تصنيف 89.83% وMacro-F1 بنسبة 87.88% عبر 31 قارئًا مع رفض التوقعات منخفضة الثقة.',
+          'إطلاق تطبيق أندرويد APK يعمل 100% بدون إنترنت بنموذج INT8 حجمه 34.41 MiB ومحاذاة لـ 6,236 آية.',
+        ],
+        lessons: [
+          'في الذكاء الاصطناعي على الهاتف، هندسة النظام — التكميم وعزل الخيوط وسقف الذاكرة — لا تقل أهمية عن اختيار النموذج.',
+          'الجمع بين التعرف الصوتي العصبي والمحاذاة الحتمية (Smith-Waterman) يعطي ضمانات موثوقية عالية عندما لا يصلح عرض المخرج العصبي الخام.',
+        ],
+      },
     },
   },
   balegh: {
     title: 'بليغ',
+    productType: 'منصة إدارة تعلم إنتاجية (LMS)',
+    status: 'يعمل في الإنتاج',
+    roleShort: 'مهندس منتج وFull-Stack',
+    highlights: [
+      'معمارية Modular Monolith بـ ASP.NET Core 10',
+      'صلاحيات مبنية على الأذونات وتدوير آمن لـ Refresh Tokens',
+      'محتوى تعليمي محمي وسجل نتائج ثابت للاختبارات',
+      'كاش وRate Limiting عبر Redis وAngular 20 SSR',
+      'نشر حاويات Docker على AWS EC2 وS3 وNginx وAnsible',
+    ],
     summary: 'منصة تعليمية عربية تعمل في الإنتاج للاستعداد لاختبارات القدرات والتحصيلي، تجمع الدورات والاختبارات والمحتوى التعليمي المحمي وإدارة الصلاحيات وبنية تحتية على AWS.',
     detail: {
       overview: 'بليغ منصة تعليمية عربية حية موجهة للاستعداد لاختبارات القدرات الكمي واللفظي والتحصيلي. تجمع دليل الدورات العام، وتجربة الطالب التعليمية، وإدارة المحتوى والدورات، والاختبارات، والملفات، وإدارة الوصول، والأدوات التشغيلية في نظام إنتاجي واحد.',
-      problem: 'كان المطلوب تقديم محتوى تعليمي عربي منظم بتجربة RTL قوية، مع الحفاظ على أمان الدروس والملفات والاختبارات والنتائج وعمليات الإدارة وسهولة التحكم فيها. كذلك كان لابد أن يكون النظام منتجا حقيقيا قابلا للنشر والتشغيل، وليس مجرد تطبيق تجريبي.',
+      problem: 'كان المطلوب تقديم محتوى تعليمي عربي منظم بتجربة RTL قوية، مع الحفاظ على أمان الدروس والملفات والاختبارات والنتائج وعمليات الإدارة وسهولة التحكم فيها، وبناء النظام كمنتج إنتاجي حقيقي قابل للنشر والتشغيل.',
       solution: 'باك إند Modular Monolith أحادي المستأجر مبني باستخدام ASP.NET Core 10 وPostgreSQL، مع واجهة Angular 20 تدعم SSR وHydration. يستخدم Redis للكاش والـ rate limiting، ويحافظ NSwag على تطابق عقد الـ API بين الباك إند والفرونت إند، بينما يعمل النظام في الإنتاج داخل Docker خلف Nginx على AWS مع تخزين الملفات على S3.',
       role: 'مهندس منتج وFull-Stack: صممت معمارية الباك إند وتدفقات الدومين، ونفذت المصادقة والتفويض المبني على الصلاحيات وواجهات API الخاصة بالتعلم والإدارة وقاعدة البيانات والبنية التحتية للإنتاج، كما شاركت في بناء واجهة Angular وتجربة RTL العربية وتدفقات الطالب والإدارة وSSR/Hydration والتكامل الكامل بين الفرونت إند والباك إند.',
+      contributions: [
+        {
+          area: 'هندسة الباك إند والمعمارية',
+          items: [
+            'تصميم Modular Monolith بـ ASP.NET Core 10 مقسم إلى وحدات Identity وStudent وAdmin وNotifications وBackground Jobs.',
+            'تنفيذ مصادقة الطلاب والإدارة بـ ASP.NET Core Identity وJWT وتدوير Refresh Tokens وصلاحيات Owner وAdmin وStudent.',
+            'بناء واجهات API لدليل الدورات والدروس والملفات المحمية والاختبارات ذات النتائج التاريخية وتفعيل الوصول اليدوي.',
+          ],
+        },
+        {
+          area: 'قاعدة البيانات والكاش',
+          items: [
+            'نمذجة قاعدة بيانات PostgreSQL عبر Entity Framework Core للدورات والأقسام والدروس والاختبارات وقواعد الوصول.',
+            'دمج Redis للكاش الموزع وحالة API rate limiting والتنسيق التشغيلي.',
+          ],
+        },
+        {
+          area: 'الواجهة الأمامية وSSR',
+          items: [
+            'بناء واجهة Angular 20 عربية RTL بمكونات مستقلة وServer-Side Rendering وHydration للصفحات العامة.',
+            'توليد عميل Angular API تلقائيًا من عقد OpenAPI عبر NSwag لمنع انحراف العقود.',
+          ],
+        },
+        {
+          area: 'البنية التحتية والنشر',
+          items: [
+            'تجهيز ونشر حزمة Docker Compose على AWS EC2 خلف Nginx باستخدام Ansible.',
+            'إعداد Amazon S3 لتخزين ملفات ووسائط المنصة في الإنتاج.',
+          ],
+        },
+      ],
+      featureGroups: [
+        {
+          group: 'تجربة التعلم والاختبارات',
+          items: [
+            'تجربة عربية RTL بالكامل لدليل الدورات العام ومسار الطالب (أقسام، دروس، وملفات محمية).',
+            'اختبارات بمحاولات محفوظة وسجل نتائج تاريخي ثابت.',
+            'تفعيل يدوي للوصول إلى الدورات مع تدفق اشتراك وتواصل عبر واتساب.',
+          ],
+        },
+        {
+          group: 'الأمان وإدارة المنصة',
+          items: [
+            'رموز JWT قصيرة العمر مع تدوير آمن لـ refresh tokens دون تخزين بيانات اعتماد طويلة العمر في المتصفح.',
+            'أدوار وصلاحيات منفصلة للـ Owner والـ Admin والـ Student لحماية المحتوى والعمليات الإدارية.',
+            'تدفقات إدارية كاملة لإنشاء الدورات والمحتوى وإدارة وصول الطلاب.',
+          ],
+        },
+        {
+          group: 'الأداء والتشغيل الإنتاجي',
+          items: [
+            'Angular 20 SSR وHydration للصفحات العامة لتسريع التحميل الأولي وتحسين SEO.',
+            'كاش وAPI rate limiting عبر Redis وتوليد عملاء API تلقائيًا بـ NSwag.',
+            'نشر Docker Compose على AWS EC2 خلف Nginx مع تخزين S3 وتجهيز Ansible.',
+          ],
+        },
+      ],
       architecture: [
         'Modular Monolith باستخدام ASP.NET Core 10 ومقسم إلى وحدات Identity وStudent وAdmin وNotifications وBackground Jobs',
         'تخزين PostgreSQL من خلال Entity Framework Core مع ASP.NET Core Identity للمستخدمين والأدوار',
         'تطبيق Angular 20 مع SSR وHydration وStandalone Components وعميل API مولد باستخدام NSwag',
         'Redis للكاش الموزع وحالة الـ rate limiting والتنسيق التشغيلي',
         'نشر Docker Compose على AWS EC2 خلف Nginx مع استخدام S3 لملفات ووسائط المنصة',
+      ],
+      architectureDiagram: {
+        summary:
+          'يستقبل Nginx الطلبات ويوجهها إلى واجهة Angular 20 SSR وباك إند ASP.NET Core 10 Modular Monolith داخل Docker على AWS EC2 مع PostgreSQL وRedis وAmazon S3.',
+        layers: [
+          {
+            label: 'البوابة والواجهة الأمامية',
+            nodes: [
+              { name: 'Nginx Reverse Proxy', detail: 'توجيه حركة SSR العامة وطلبات الـ API على AWS EC2', badge: 'حافة' },
+              { name: 'Angular 20 (SSR + Hydration)', detail: 'واجهة عربية RTL مع عملاء API مولدين عبر NSwag', badge: 'ويب' },
+            ],
+          },
+          {
+            label: 'ASP.NET Core 10 Modular Monolith',
+            nodes: [
+              { name: 'Identity وRBAC', detail: 'ASP.NET Core Identity وJWT وتدوير Refresh Tokens وسياسات الصلاحيات', badge: 'وحدة' },
+              { name: 'Student وAdmin', detail: 'دليل الدورات، الدروس والملفات المحمية، الاختبارات، وتفعيل الاشتراكات', badge: 'وحدة' },
+              { name: 'Notifications وJobs', detail: 'الإشعارات التشغيلية والمعالجة الخلفية', badge: 'وحدة' },
+            ],
+          },
+          {
+            label: 'البيانات والكاش والتخزين',
+            nodes: [
+              { name: 'PostgreSQL', detail: 'قاعدة البيانات الرئيسية عبر Entity Framework Core', badge: 'بيانات' },
+              { name: 'Redis', detail: 'الكاش الموزع وحالة API rate limiting', badge: 'كاش' },
+              { name: 'Amazon S3', detail: 'تخزين وسائط الدورات والملفات التعليمية في الإنتاج', badge: 'تخزين' },
+            ],
+          },
+        ],
+      },
+      decisions: [
+        {
+          title: 'اختيار Modular Monolith بدلًا من Microservices',
+          context: 'يضم بليغ وحدات الهوية وتعلم الطلاب والإدارة والإشعارات والمهام الخلفية.',
+          constraint: 'بصفته منصة إنتاجية تُشغّل بدون فريق بنية تحتية كبير، فإن الخدمات الموزعة تضيف تعقيدًا شبكيًا وتشغيليًا.',
+          decision: 'بناء باك إند ASP.NET Core 10 كـ Modular Monolith أحادي المستأجر بحدود وحدات واضحة.',
+          reasoning: 'يحافظ على فصل المسؤوليات ومعاملات PostgreSQL القوية مع بساطة النشر والتشخيص.',
+          tradeoffs: 'تتوسع الوحدات معًا كوحدة نشر واحدة وتتطلب انضباطًا لمنع التداخل بينها.',
+          outcome: 'تشغيل مستقر ومباشر في الإنتاج على AWS EC2 عبر Docker Compose.',
+        },
+        {
+          title: 'استخدام Redis للكاش وAPI Rate Limiting',
+          context: 'تحتاج الصفحات العامة ونقاط النهاية المحمية إلى استجابة سريعة وحماية ضد الطلبات المكثفة.',
+          constraint: 'الكاش وعدادات التقييد داخل الذاكرة تضيع مع إعادة التشغيل ولا تتشارك بسلاسة.',
+          decision: 'اعتماد Redis كمخزن مشترك للكاش وحالة الـ rate limiting والتنسيق التشغيلي.',
+          reasoning: 'يخفف ضغط القراءة المتكررة عن PostgreSQL ويبقي عدادات التقييد سريعة ومركزية.',
+          tradeoffs: 'يتطلب إدارة إبطال الكاش عند تحديث الدورات أو الصلاحيات وتشغيل حاوية إضافية.',
+        },
+        {
+          title: 'Angular 20 SSR وHydration مع توليد العملاء بـ NSwag',
+          context: 'صفحات الدورات العامة هي نقطة الاكتشاف الأولى للطلاب الباحثين عن الاستعداد للقدرات والتحصيلي.',
+          constraint: 'تطبيقات SPA الصرفة تؤخر العرض الأول وتضعف الأرشفة، والتطوير السريع يعرض عقود API للانحراف.',
+          decision: 'تفعيل SSR وHydration في Angular 20 للصفحات العامة وتوليد عملاء TypeScript تلقائيًا بـ NSwag.',
+          reasoning: 'يسرّع SSR التحميل الأولي ويحسن SEO، بينما يكشف NSwag أي تعارض في العقود وقت البناء.',
+          tradeoffs: 'يتطلب حراسة الكود المعتمد على المتصفح وتشغيل عملية SSR داخل Docker.',
+          outcome: 'صفحات عربية سريعة التحميل وتزامن مستمر بين الفرونت إند والباك إند.',
+        },
+      ],
+      structuredChallenges: [
+        {
+          title: 'فرض التفويض بثبات على المحتوى المحمي والعمليات الإدارية',
+          difficulty: 'تجمع الدورات بين معاينات عامة ودروس وملفات واختبارات محمية يجب تقييدها بالاشتراك والصلاحيات.',
+          approach: 'توحيد سياسات الصلاحيات عبر أدوار Owner وAdmin وStudent بدل الفحوصات المتفرقة.',
+          solution: 'فرض التحقق من الصلاحيات والاشتراك على كل نقطة نهاية للدروس والملفات والاختبارات والإدارة.',
+          outcome: 'حماية متسقة للمحتوى التعليمي والعمليات الإدارية عبر كامل الـ API.',
+        },
+        {
+          title: 'تدوير آمن للرموز دون تخزين بيانات اعتماد طويلة العمر في المتصفح',
+          difficulty: 'إبقاء جلسة الطالب سلسة دون تعريض بيانات اعتماد طويلة العمر لمخاطر تخزين المتصفح.',
+          approach: 'فصل رموز الوصول قصيرة العمر عن جلسات التحديث الدورية المتتبعة على الخادم.',
+          solution: 'تنفيذ JWT access tokens مع تدوير آمن لـ refresh tokens بالتكامل مع ASP.NET Core Identity.',
+          outcome: 'تقليص نافذة تعرض الرموز مع تجربة استخدام سلسة.',
+        },
+        {
+          title: 'الحفاظ على تزامن عقد الـ API أثناء التطور السريع للمنتج',
+          difficulty: 'التعديلات المتكررة على نماذج الدورات والاختبارات تجعل كتابة DTOs يدويًا عرضة للأخطاء.',
+          approach: 'اعتماد مواصفات OpenAPI في الباك إند كمصدر حقيقة وحيد.',
+          solution: 'أتمتة توليد عملاء Angular API عبر NSwag مباشرة من الباك إند.',
+          outcome: 'ظهور أي اختلاف في العقود فورًا كخطأ ترجمة في TypeScript بدلًا من أعطال وقت التشغيل.',
+        },
       ],
       challenges: [
         'بناء تجربة عربية RTL مصقولة ومتناسقة عبر الصفحات العامة وتدفقات الطالب والإدارة',
@@ -369,6 +1072,16 @@ const projectArabic: Record<string, ProjectTranslation> = {
         'الحفاظ على تزامن عقد الفرونت إند والباك إند أثناء تطور المنتج بسرعة',
         'تأمين التطبيق والبنية التحتية بما يناسب إطلاقا عاما حقيقيا في بيئة الإنتاج',
       ],
+      resultsAndLessons: {
+        results: [
+          'إطلاق وتشغيل المنصة حيًا في الإنتاج على balegh-academy.com عبر AWS EC2 وDocker Compose وNginx وAnsible وAmazon S3.',
+          'تقديم تجربة عربية RTL متكاملة تشمل دليل الدورات، وتجربة الطالب والاختبارات، وإدارة الصلاحيات والمحتوى.',
+        ],
+        lessons: [
+          'توليد عملاء الـ API تلقائيًا عبر NSwag يوفر وقتًا كبيرًا ويمنع أخطاء التكامل في المنتجات سريعة التطور.',
+          'أتمتة النشر وتجهيز الخادم (Docker Compose + Ansible) منذ البداية تجعل تأمين الإنتاج قابلًا للتكرار.',
+        ],
+      },
       features: [
         'تجربة عربية بالكامل وRTL للصفحات العامة وتجربة التعلم الخاصة بالطالب',
         'دليل دورات منظم إلى أقسام ودروس وملفات ومحتوى تعليمي محمي',
@@ -602,8 +1315,14 @@ export function localizeProject(project: PortfolioProject, language: Language): 
   return {
     ...project,
     title: translation.title ?? project.title,
+    productType: translation.productType ?? project.productType,
+    status: translation.status ?? project.status,
+    roleShort: translation.roleShort ?? project.roleShort,
+    highlights: translation.highlights ?? project.highlights,
+    previewBlueprint: translation.previewBlueprint ?? project.previewBlueprint,
     summary: translation.summary,
     tags: project.tags.map((tag) => localizeTerm(tag, language)),
+    featuredTags: project.featuredTags?.map((tag) => localizeTerm(tag, language)),
     detail: {
       ...project.detail,
       overview: translation.detail.overview,
@@ -616,6 +1335,12 @@ export function localizeProject(project: PortfolioProject, language: Language): 
       ...(project.detail.features
         ? { features: translation.detail.features ?? project.detail.features }
         : {}),
+      ...(translation.detail.contributions ? { contributions: translation.detail.contributions } : {}),
+      ...(translation.detail.featureGroups ? { featureGroups: translation.detail.featureGroups } : {}),
+      ...(translation.detail.architectureDiagram ? { architectureDiagram: translation.detail.architectureDiagram } : {}),
+      ...(translation.detail.decisions ? { decisions: translation.detail.decisions } : {}),
+      ...(translation.detail.structuredChallenges ? { structuredChallenges: translation.detail.structuredChallenges } : {}),
+      ...(translation.detail.resultsAndLessons ? { resultsAndLessons: translation.detail.resultsAndLessons } : {}),
     },
   }
 }
