@@ -67,12 +67,8 @@ export const profile = {
 export const expertise = [
   { title: 'Backend Engineering', detail: 'APIs, services, databases, and system design that hold up in production.' },
   { title: 'SaaS Products', detail: 'Multi-tenant architecture, subscriptions, billing logic, and product workflows.' },
-  { title: 'Business Systems', detail: 'Inventory, automation, admin tooling, and integrations for real operations.' },
-  { title: 'Web Applications', detail: 'Complete products front to back, from schema to shipped interface.' },
-  { title: 'Desktop Systems', detail: 'Enterprise WinForms & desktop business software with 3-tier architecture.' },
-  { title: 'Telegram Mini Apps', detail: 'In-chat product surfaces with a native messenger feel.' },
-  { title: 'Telegram Bots', detail: 'Automation, Arabic NLP moderation, and conversational services.' },
-  { title: 'Unity Games', detail: 'Gameplay programming, ScriptableObject event architectures, and interactive mechanics.' },
+  { title: 'Business Systems', detail: 'Inventory, automation, admin tooling, and desktop business software for real operations.' },
+  { title: 'Full-stack Products', detail: 'Schema to shipped interface: web apps, Telegram Mini Apps, and mobile.' },
 ]
 
 export const career = [

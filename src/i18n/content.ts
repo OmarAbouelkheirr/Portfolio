@@ -13,6 +13,7 @@ export const uiCopy = {
     navExpertise: 'Expertise',
     navJourney: 'Journey',
     navAbout: 'About',
+    navAwards: 'Awards',
     navOverview: 'Overview',
     navSolution: 'Solution',
     navFeatures: 'Features',
@@ -105,6 +106,7 @@ export const uiCopy = {
     navExpertise: 'الخبرات',
     navJourney: 'المسيرة',
     navAbout: 'نبذة عني',
+    navAwards: 'الجوائز',
     navOverview: 'نظرة عامة',
     navSolution: 'الحل',
     navFeatures: 'المزايا',
@@ -234,12 +236,8 @@ export function getLocalizedExpertise(language: Language) {
   return [
     { title: 'هندسة الباك إند', detail: 'واجهات API، وخدمات، وقواعد بيانات، وتصميم أنظمة تتحمل العمل الحقيقي في بيئة الإنتاج.' },
     { title: 'منتجات SaaS', detail: 'معمارية متعددة المستأجرين، واشتراكات، ومنطق فوترة، وتدفقات منتج متكاملة.' },
-    { title: 'أنظمة الأعمال', detail: 'مخزون، وأتمتة، وأدوات إدارة، وتكاملات تدعم العمليات الفعلية.' },
-    { title: 'تطبيقات الويب', detail: 'منتجات متكاملة من الواجهة إلى الباك إند، بداية من تصميم البيانات وحتى الإطلاق.' },
-    { title: 'أنظمة سطح المكتب', detail: 'برمجيات أعمال مؤسسية باستخدام WinForms ومعمارية ثلاثية الطبقات.' },
-    { title: 'تطبيقات تيليجرام المصغرة', detail: 'تجارب منتجات تعمل داخل المحادثة بإحساس قريب من التطبيقات الأصلية.' },
-    { title: 'بوتات تيليجرام', detail: 'أتمتة، وإشراف نصي عربي، وخدمات محادثية.' },
-    { title: 'ألعاب Unity', detail: 'برمجة أنظمة اللعب، ومعماريات أحداث باستخدام ScriptableObject، وميكانيكيات تفاعلية.' },
+    { title: 'أنظمة الأعمال', detail: 'مخزون، وأتمتة، وأدوات إدارة، وبرمجيات سطح مكتب تدعم العمليات الفعلية.' },
+    { title: 'منتجات متكاملة', detail: 'من تصميم قاعدة البيانات حتى الواجهة المنشورة: تطبيقات ويب، وتطبيقات تيليجرام المصغرة، وتطبيقات موبايل.' },
   ]
 }
 
