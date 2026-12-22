@@ -7,4 +7,17 @@ export default defineConfig({
   server: {
     allowedHosts: true,
   },
+  build: {
+    rolldownOptions: {
+      output: {
+        // Vendor code changes rarely, so keep it in its own long-cached chunks.
+        codeSplitting: {
+          groups: [
+            { name: 'react', test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/ },
+            { name: 'motion', test: /node_modules[\\/](framer-motion|motion-dom|motion-utils)[\\/]/ },
+          ],
+        },
+      },
+    },
+  },
 })
