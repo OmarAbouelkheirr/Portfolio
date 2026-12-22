@@ -167,6 +167,12 @@ export function ProjectDetailPage() {
             >
               <p className="dark-hero-kicker">
                 {getCategoryLabel(project.category, language)} · {project.year}
+                {project.live ? (
+                  <span className="dark-live dark-live-inline">
+                    <span className="dark-live-dot" aria-hidden="true"></span>
+                    {copy.live}
+                  </span>
+                ) : null}
               </p>
               <h1>{project.title}</h1>
               <p className="dark-hero-deck">{project.summary}</p>

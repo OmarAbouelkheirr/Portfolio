@@ -14,6 +14,7 @@ import { useSpotlight } from '../hooks/useSpotlight.ts'
 import { Reveal } from '../components/Reveal.tsx'
 import { AppMock } from '../components/AppMock.tsx'
 import { CareerTimeline } from '../components/CareerTimeline.tsx'
+import { HeroPhoto } from '../components/HeroPhoto.tsx'
 import { CoursesSection } from '../components/CoursesSection.tsx'
 import { CertificatesSection } from '../components/CertificatesSection.tsx'
 import { SmoothLink } from '../components/SmoothLink.tsx'
@@ -79,6 +80,7 @@ function ProjectCard({
           <div className="dark-card-meta">
             <span className="dark-card-cat" style={{ color: tone }}>{getCategoryLabel(project.category, language)}</span>
             <span className="dark-card-year">{project.year}</span>
+            {project.live && <LiveBadge label={copy.live} />}
           </div>
           <h3>{project.title}</h3>
           <p>{project.summary}</p>
@@ -91,6 +93,15 @@ function ProjectCard({
         </div>
       </Link>
     </motion.div>
+  )
+}
+
+function LiveBadge({ label }: { label: string }) {
+  return (
+    <span className="dark-live">
+      <span className="dark-live-dot" aria-hidden="true"></span>
+      {label}
+    </span>
   )
 }
 
@@ -202,19 +213,7 @@ export function HomePage() {
                 </a>
               </div>
             </div>
-            <figure className="dark-hero-photo">
-              <picture>
-                {/* Photo is hidden on mobile; a blank source stops the browser from downloading it there. */}
-                <source media="(max-width: 860px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
-                <img
-                  src="/images/omar.webp"
-                  alt={localizedProfile.name}
-                  width={512}
-                  height={640}
-                  fetchPriority="high"
-                />
-              </picture>
-            </figure>
+            <HeroPhoto alt={localizedProfile.name} />
           </motion.div>
         </section>
 

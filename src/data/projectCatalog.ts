@@ -248,6 +248,16 @@ const projectLinkOverrides: Record<string, Pick<PortfolioProject, 'demoUrl' | 'g
 
 export const FEATURED_ID = 'balegh'
 
+const LIVE_PROJECT_IDS = new Set([
+  'balegh',
+  'taqyeem',
+  'nabra',
+  'taskmint',
+  'study-tracker',
+  'keyword-guard',
+  'kau-medreg',
+])
+
 export const projects: PortfolioProject[] = [
   baleghProject,
   nabraProject,
@@ -258,7 +268,7 @@ export const projects: PortfolioProject[] = [
       ...project,
       ...(projectLinkOverrides[project.id] ?? {}),
     })) as PortfolioProject[]),
-]
+].map((project) => ({ ...project, live: LIVE_PROJECT_IDS.has(project.id) }))
 
 export function findProject(id: string | undefined): PortfolioProject | undefined {
   if (!id) return undefined
