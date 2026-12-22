@@ -132,15 +132,6 @@ html[dir='rtl'] .dark-detail-list li::before {
   right: 0;
 }
 
-html[dir='rtl'] .flow {
-  direction: rtl;
-}
-
-html[dir='rtl'] .flow-node {
-  text-align: right;
-  line-height: 1.7;
-}
-
 html[dir='rtl'] .project-gallery-card figcaption,
 html[dir='rtl'] .project-lightbox-caption,
 html[dir='rtl'] .project-lightbox-topbar {
