@@ -9,6 +9,7 @@ import { useSpotlight } from '../hooks/useSpotlight.ts'
 import { Reveal } from '../components/Reveal.tsx'
 import { ArchitectureDiagram } from '../components/ArchitectureDiagram.tsx'
 import { getArchitectureDiagram } from '../data/architectureDiagrams.ts'
+import { getProjectTheme, type ProjectTheme } from '../data/projectThemes.ts'
 import { SmoothLink } from '../components/SmoothLink.tsx'
 import { ProjectGallery } from '../components/ProjectGallery.tsx'
 import { LanguageToggle } from '../components/LanguageToggle.tsx'
@@ -20,7 +21,7 @@ import {
   localizeScreenshots,
   uiCopy,
 } from '../i18n/content.ts'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import '../styles/projectGallery.css'
 
 function DetailSection({
@@ -52,6 +53,25 @@ function DetailSection({
         {wide ? <div className="dark-detail-wide">{wide}</div> : null}
       </Reveal>
     </section>
+  )
+}
+
+function HeroMedia({ theme, title }: { theme: ProjectTheme; title: string }) {
+  return (
+    <motion.div
+      className={`dark-detail-hero-media is-${theme.frame}`}
+      initial={{ opacity: 0, y: 40 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+    >
+      <div className="dark-frame">
+        {theme.frame === 'browser' || theme.frame === 'window' ? (
+          <div className="dark-frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        ) : null}
+        {theme.frame === 'phone' ? <div className="dark-frame-notch" aria-hidden="true"></div> : null}
+        <img src={theme.heroImage} alt={title} fetchPriority="high" />
+      </div>
+    </motion.div>
   )
 }
 
@@ -106,10 +126,14 @@ export function ProjectDetailPage() {
   const challengesNumber = detail.features?.length ? '08' : '07'
   const screenshotsNumber = detail.features?.length ? '09' : '08'
   const diagram = getArchitectureDiagram(project.id)
+  const theme = getProjectTheme(project.id)
+  const themeStyle = theme
+    ? ({ '--dark-accent': theme.accent, '--project-glow': theme.glow } as CSSProperties)
+    : undefined
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="dark" dir={direction}>
+      <div className={`dark${theme ? ' is-themed' : ''}`} dir={direction} style={themeStyle}>
         <header className="dark-nav">
           <Link to="/" className="dark-brand">
             <span className="dark-brand-dot"></span>
@@ -128,7 +152,12 @@ export function ProjectDetailPage() {
         </header>
 
         <main className="dark-detail">
-          <section className="dark-detail-hero" ref={spotlight}>
+          <section
+            className={`dark-detail-hero${theme ? ` is-themed is-${theme.frame}` : ''}`}
+            ref={spotlight}
+            style={theme?.backdrop ? ({ '--hero-backdrop': `url(${theme.backdrop})` } as CSSProperties) : undefined}
+          >
+            {theme ? <div className="dark-detail-hero-bg" aria-hidden="true"></div> : null}
             <div className="dark-hero-spot" aria-hidden="true"></div>
             <motion.div
               className="dark-detail-hero-inner"
@@ -192,6 +221,7 @@ export function ProjectDetailPage() {
                 {!hasLinks ? <p className="dark-availability">{copy.noLinks}</p> : null}
               </div>
             </motion.div>
+            {theme ? <HeroMedia theme={theme} title={project.title} /> : null}
           </section>
 
           <div className="dark-detail-body">

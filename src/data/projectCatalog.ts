@@ -148,6 +148,7 @@ const taqyeemProject: PortfolioProject = {
   tags: ['.NET 10', 'Angular 22', 'Flutter', 'PostgreSQL', 'SignalR', 'MCP Server', 'Multi-Tenant SaaS', 'Docker'],
   summary:
     'Multi-tenant Arabic-first educational assessment platform combining teacher question banks, KaTeX/MathLive equations, student mistake-practice, guardian result lookup, a Teacher MCP server, and a protected-exam Flutter Android companion.',
+  demoUrl: 'https://taqyeem.systems/',
   detail: {
     overview:
       'Taqyeem is a full-stack, multi-tenant Arabic-first assessment SaaS platform built for teachers, students, guardians, and platform administrators. It brings question bank authoring, assessment lifecycle management, automatic grading and analytics, mistake-based practice, AI client integration via a scoped Teacher MCP server, and a native Android protected-exam companion into one unified system.',

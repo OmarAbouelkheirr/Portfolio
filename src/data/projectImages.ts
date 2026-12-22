@@ -5,6 +5,13 @@ export interface ProjectScreenshot {
 }
 
 export const projectCoverImages: Record<string, string> = {
+  nabra: '/projects/covers/nabra.webp',
+  taqyeem: '/projects/covers/taqyeem.webp',
+  eventhub: '/projects/covers/eventhub.webp',
+  taskmint: '/projects/covers/taskmint.webp',
+  'keyword-guard': '/projects/covers/keyword-guard.webp',
+  'kau-medreg': '/projects/covers/kau-medreg.webp',
+  'study-tracker': '/projects/covers/study-tracker.webp',
   cinemaverse:
     'https://raw.githubusercontent.com/OmarAbouelkheirr/CinemaVerse/main/docs/Images/user%20home.png',
   dvld:
