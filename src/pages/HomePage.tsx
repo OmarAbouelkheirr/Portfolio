@@ -14,6 +14,7 @@ import { useSpotlight } from '../hooks/useSpotlight.ts'
 import { Reveal } from '../components/Reveal.tsx'
 import { AppMock } from '../components/AppMock.tsx'
 import { CareerTimeline } from '../components/CareerTimeline.tsx'
+import { HeroPhoto } from '../components/HeroPhoto.tsx'
 import { CoursesSection } from '../components/CoursesSection.tsx'
 import { CertificatesSection } from '../components/CertificatesSection.tsx'
 import { SmoothLink } from '../components/SmoothLink.tsx'
@@ -202,19 +203,7 @@ export function HomePage() {
                 </a>
               </div>
             </div>
-            <figure className="dark-hero-photo">
-              <picture>
-                {/* Photo is hidden on mobile; a blank source stops the browser from downloading it there. */}
-                <source media="(max-width: 860px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
-                <img
-                  src="/images/omar.webp"
-                  alt={localizedProfile.name}
-                  width={512}
-                  height={640}
-                  fetchPriority="high"
-                />
-              </picture>
-            </figure>
+            <HeroPhoto alt={localizedProfile.name} />
           </motion.div>
         </section>
 

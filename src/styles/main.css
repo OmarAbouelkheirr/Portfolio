@@ -1829,12 +1829,25 @@ html.custom-cursor-enabled * {
   display: none;
 }
 
+.dark-hero-photo-wrap {
+  min-width: 0;
+  will-change: transform;
+}
+
+.dark-hero-photo-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+
 @media (max-width: 860px) {
   .dark-hero-inner {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .dark-hero-photo {
+  .dark-hero-photo-wrap {
     display: none;
   }
 
