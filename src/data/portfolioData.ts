@@ -51,7 +51,7 @@ export interface Project {
 export const FEATURED_ID = 'masar'
 
 export const profile = {
-  name: 'Omar Aboelkheir',
+  name: 'Omar Abouelkheir',
   role: 'Software Engineer',
   tagline: 'Backend-focused · SaaS · Business Systems',
   location: 'Remote · Worldwide',

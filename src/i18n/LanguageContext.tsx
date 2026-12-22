@@ -32,7 +32,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     document.documentElement.dir = direction
     document.documentElement.dataset.language = language
     document.body.dir = direction
-    document.title = language === 'ar' ? 'عمر أبو الخير · مهندس برمجيات' : 'Omar Aboelkheir · Software Engineer'
+    document.title = language === 'ar' ? 'عمر أبو الخير · مهندس برمجيات' : 'Omar Abouelkheir · Software Engineer'
 
     try {
       window.localStorage.setItem(STORAGE_KEY, language)
