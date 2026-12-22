@@ -41,6 +41,8 @@ export interface Project {
   tags: string[]
   summary: string
   featured?: boolean
+  /** Running in production or publicly usable right now. */
+  live?: boolean
   demoUrl?: string
   videoUrl?: string
   downloadUrl?: string

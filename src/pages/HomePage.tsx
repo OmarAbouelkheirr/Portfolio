@@ -80,6 +80,7 @@ function ProjectCard({
           <div className="dark-card-meta">
             <span className="dark-card-cat" style={{ color: tone }}>{getCategoryLabel(project.category, language)}</span>
             <span className="dark-card-year">{project.year}</span>
+            {project.live && <LiveBadge label={copy.live} />}
           </div>
           <h3>{project.title}</h3>
           <p>{project.summary}</p>
@@ -92,6 +93,15 @@ function ProjectCard({
         </div>
       </Link>
     </motion.div>
+  )
+}
+
+function LiveBadge({ label }: { label: string }) {
+  return (
+    <span className="dark-live">
+      <span className="dark-live-dot" aria-hidden="true"></span>
+      {label}
+    </span>
   )
 }
 
