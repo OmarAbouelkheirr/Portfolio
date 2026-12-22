@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties, type FocusEvent, type KeyboardEvent } from 'react'
+import { useEffect, useMemo, useState, type CSSProperties, type FocusEvent, type KeyboardEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion'
 import {
@@ -124,6 +124,10 @@ export function HomePage() {
   const { language, direction } = useLanguage()
   const copy = uiCopy[language]
   const localizedProfile = getLocalizedProfile(language)
+
+  useEffect(() => {
+    document.title = language === 'ar' ? 'عمر أبو الخير · مهندس برمجيات' : 'Omar Abouelkheir · Software Engineer'
+  }, [language])
   const localizedAbout = getLocalizedAbout(language)
   const localizedExpertise = getLocalizedExpertise(language)
   const localizedCareer = getLocalizedCareer(language)
