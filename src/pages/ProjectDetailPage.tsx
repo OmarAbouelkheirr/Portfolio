@@ -7,7 +7,8 @@ import { baleghScreenshots } from '../data/baleghImages.ts'
 import { howToTrainAIScreenshots } from '../data/howToTrainAIImages.ts'
 import { useSpotlight } from '../hooks/useSpotlight.ts'
 import { Reveal } from '../components/Reveal.tsx'
-import { FlowDiagram } from '../components/FlowDiagram.tsx'
+import { ArchitectureDiagram } from '../components/ArchitectureDiagram.tsx'
+import { getArchitectureDiagram } from '../data/architectureDiagrams.ts'
 import { SmoothLink } from '../components/SmoothLink.tsx'
 import { ProjectGallery } from '../components/ProjectGallery.tsx'
 import { LanguageToggle } from '../components/LanguageToggle.tsx'
@@ -19,7 +20,40 @@ import {
   localizeScreenshots,
   uiCopy,
 } from '../i18n/content.ts'
+import type { ReactNode } from 'react'
 import '../styles/projectGallery.css'
+
+function DetailSection({
+  id,
+  kicker,
+  title,
+  sub,
+  children,
+  wide,
+}: {
+  id: string
+  kicker: string
+  title: string
+  sub?: string
+  children?: ReactNode
+  wide?: ReactNode
+}) {
+  return (
+    <section id={id} className="dark-detail-section">
+      <Reveal>
+        <div className="dark-detail-split">
+          <header className="dark-detail-head">
+            <p className="dark-kicker">{kicker}</p>
+            <h2>{title}</h2>
+            {sub ? <p className="dark-detail-sub">{sub}</p> : null}
+          </header>
+          {children ? <div className="dark-detail-content">{children}</div> : null}
+        </div>
+        {wide ? <div className="dark-detail-wide">{wide}</div> : null}
+      </Reveal>
+    </section>
+  )
+}
 
 export function ProjectDetailPage() {
   const { projectId } = useParams()
@@ -71,6 +105,7 @@ export function ProjectDetailPage() {
   const architectureNumber = detail.features?.length ? '07' : '06'
   const challengesNumber = detail.features?.length ? '08' : '07'
   const screenshotsNumber = detail.features?.length ? '09' : '08'
+  const diagram = getArchitectureDiagram(project.id)
 
   return (
     <MotionConfig reducedMotion="user">
@@ -160,92 +195,81 @@ export function ProjectDetailPage() {
           </section>
 
           <div className="dark-detail-body">
-            <section id="overview" className="dark-detail-section">
-              <Reveal>
-                <p className="dark-kicker">{copy.overviewKicker}</p>
-                <h2>{copy.overviewTitle}</h2>
-                <p className="dark-detail-text">{detail.overview}</p>
-              </Reveal>
-            </section>
+            <DetailSection id="overview" kicker={copy.overviewKicker} title={copy.overviewTitle}>
+              <p className="dark-detail-text">{detail.overview}</p>
+            </DetailSection>
 
-            <section id="problem" className="dark-detail-section">
-              <Reveal>
-                <p className="dark-kicker">{copy.problemKicker}</p>
-                <h2>{copy.problemTitle}</h2>
-                <p className="dark-detail-text">{detail.problem}</p>
-              </Reveal>
-            </section>
+            <DetailSection id="problem" kicker={copy.problemKicker} title={copy.problemTitle}>
+              <p className="dark-detail-text">{detail.problem}</p>
+            </DetailSection>
 
-            <section id="solution" className="dark-detail-section">
-              <Reveal>
-                <p className="dark-kicker">{copy.solutionKicker}</p>
-                <h2>{copy.solutionTitle}</h2>
-                <p className="dark-detail-text">{detail.solution}</p>
-              </Reveal>
-            </section>
+            <DetailSection id="solution" kicker={copy.solutionKicker} title={copy.solutionTitle}>
+              <p className="dark-detail-text">{detail.solution}</p>
+            </DetailSection>
 
-            <section id="role" className="dark-detail-section">
-              <Reveal>
-                <p className="dark-kicker">{copy.roleKicker}</p>
-                <h2>{copy.roleTitle}</h2>
-                <p className="dark-detail-text">{detail.role}</p>
-              </Reveal>
-            </section>
+            <DetailSection id="role" kicker={copy.roleKicker} title={copy.roleTitle}>
+              <p className="dark-detail-text">{detail.role}</p>
+            </DetailSection>
 
-            <section id="stack" className="dark-detail-section">
-              <Reveal>
-                <p className="dark-kicker">{copy.stackKicker}</p>
-                <h2>{copy.stackTitle}</h2>
-                <ul className="dark-tags dark-tags-lg">
-                  {detail.stack.map((item) => (
-                    <li key={item} dir="auto">{item}</li>
-                  ))}
-                </ul>
-              </Reveal>
-            </section>
+            <DetailSection id="stack" kicker={copy.stackKicker} title={copy.stackTitle}>
+              <ul className="dark-tags dark-tags-lg">
+                {detail.stack.map((item) => (
+                  <li key={item} dir="auto">{item}</li>
+                ))}
+              </ul>
+            </DetailSection>
 
             {detail.features?.length ? (
-              <section id="features" className="dark-detail-section">
-                <Reveal>
-                  <p className="dark-kicker">{copy.featuresKicker}</p>
-                  <h2>{copy.featuresTitle}</h2>
-                  <ul className="dark-detail-list">
-                    {detail.features.map((feature) => (
-                      <li key={feature}>{feature}</li>
-                    ))}
-                  </ul>
-                </Reveal>
-              </section>
-            ) : null}
-
-            <section id="architecture" className="dark-detail-section">
-              <Reveal>
-                <p className="dark-kicker">{architectureNumber} · {copy.architectureLabel}</p>
-                <h2>{copy.architectureTitle}</h2>
-                <FlowDiagram steps={detail.architecture} tone={tone} />
-              </Reveal>
-            </section>
-
-            <section id="challenges" className="dark-detail-section">
-              <Reveal>
-                <p className="dark-kicker">{challengesNumber} · {copy.challengesLabel}</p>
-                <h2>{copy.challengesTitle}</h2>
+              <DetailSection id="features" kicker={copy.featuresKicker} title={copy.featuresTitle}>
                 <ul className="dark-detail-list">
-                  {detail.challenges.map((challenge) => (
-                    <li key={challenge}>{challenge}</li>
+                  {detail.features.map((feature) => (
+                    <li key={feature}>{feature}</li>
                   ))}
                 </ul>
-              </Reveal>
-            </section>
+              </DetailSection>
+            ) : null}
+
+            <DetailSection
+              id="architecture"
+              kicker={`${architectureNumber} · ${copy.architectureLabel}`}
+              title={copy.architectureTitle}
+              sub={copy.architectureSub}
+              wide={
+                diagram ? (
+                  <ArchitectureDiagram
+                    diagram={diagram}
+                    tone={tone}
+                    label={`${project.title} — ${copy.architectureTitle}`}
+                  />
+                ) : undefined
+              }
+            >
+              <ul className="dark-detail-list">
+                {detail.architecture.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </DetailSection>
+
+            <DetailSection
+              id="challenges"
+              kicker={`${challengesNumber} · ${copy.challengesLabel}`}
+              title={copy.challengesTitle}
+            >
+              <ul className="dark-detail-list">
+                {detail.challenges.map((challenge) => (
+                  <li key={challenge}>{challenge}</li>
+                ))}
+              </ul>
+            </DetailSection>
 
             {screenshots.length > 0 ? (
-              <section id="screenshots" className="dark-detail-section">
-                <Reveal>
-                  <p className="dark-kicker">{screenshotsNumber} · {copy.artifactsLabel}</p>
-                  <h2>{copy.screenshotsTitle}</h2>
-                  <ProjectGallery projectTitle={project.title} screenshots={screenshots} />
-                </Reveal>
-              </section>
+              <DetailSection
+                id="screenshots"
+                kicker={`${screenshotsNumber} · ${copy.artifactsLabel}`}
+                title={copy.screenshotsTitle}
+                wide={<ProjectGallery projectTitle={project.title} screenshots={screenshots} />}
+              />
             ) : null}
 
             <div className="dark-detail-end">
