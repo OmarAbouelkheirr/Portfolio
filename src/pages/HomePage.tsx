@@ -124,12 +124,11 @@ export function HomePage() {
   const featured = localizedProjects.find((project) => project.id === FEATURED_ID)
   const sectionLinks = [
     { href: '#projects', label: copy.navProjects },
+    { href: '#journey', label: copy.navJourney },
+    { href: '#expertise', label: copy.navExpertise },
     { href: '#awards', label: copy.awardsTitle, mobileOnly: true },
     { href: '#courses', label: copy.navCourses },
     { href: '#certificates', label: copy.navCertificates },
-    { href: '#expertise', label: copy.navExpertise },
-    { href: '#journey', label: copy.navJourney },
-    { href: '#about', label: copy.navAbout },
     { href: '#contact', label: copy.contact, mobileOnly: true },
   ]
   const filtered = useMemo(
@@ -180,24 +179,42 @@ export function HomePage() {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="dark-hero-inner"
           >
-            <p className="dark-hero-kicker">{localizedProfile.location} · {localizedProfile.role}</p>
-            <h1>
-              {copy.heroHeading}
-              <em>{copy.heroAccent}</em>
-            </h1>
-            <p className="dark-hero-deck">{localizedAbout.body}</p>
-            <div className="dark-hero-cta">
-              <SmoothLink className="dark-btn dark-btn-primary" href="#projects">{copy.viewProjects}</SmoothLink>
-              <a className="dark-btn" href="/resume.pdf" download>{copy.downloadResume}</a>
-              <a className="dark-btn dark-btn-ghost dark-hero-social" href={localizedProfile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                <svg className="dark-btn-icon" aria-hidden="true"><use href="/icons.svg#github-icon" /></svg>
-                {copy.github}
-              </a>
-              <a className="dark-btn dark-btn-ghost dark-hero-social" href={localizedProfile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                <svg className="dark-btn-icon" aria-hidden="true"><use href="/icons.svg#linkedin-icon" /></svg>
-                {copy.linkedin}
-              </a>
+            <div className="dark-hero-copy">
+              <div className="dark-hero-id">
+                <img className="dark-hero-avatar" src="/images/omar-avatar.webp" alt="" width={160} height={160} loading="lazy" decoding="async" aria-hidden="true" />
+                <p className="dark-hero-kicker">{localizedProfile.location} · {localizedProfile.role}</p>
+              </div>
+              <h1>
+                {copy.heroHeading}
+                <em>{copy.heroAccent}</em>
+              </h1>
+              <p className="dark-hero-deck">{localizedAbout.body}</p>
+              <div className="dark-hero-cta">
+                <SmoothLink className="dark-btn dark-btn-primary" href="#projects">{copy.viewProjects}</SmoothLink>
+                <a className="dark-btn" href="/resume.pdf" download>{copy.downloadResume}</a>
+                <a className="dark-btn dark-btn-ghost dark-hero-social" href={localizedProfile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                  <svg className="dark-btn-icon" aria-hidden="true"><use href="/icons.svg#github-icon" /></svg>
+                  {copy.github}
+                </a>
+                <a className="dark-btn dark-btn-ghost dark-hero-social" href={localizedProfile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                  <svg className="dark-btn-icon" aria-hidden="true"><use href="/icons.svg#linkedin-icon" /></svg>
+                  {copy.linkedin}
+                </a>
+              </div>
             </div>
+            <figure className="dark-hero-photo">
+              <picture>
+                {/* Photo is hidden on mobile; a blank source stops the browser from downloading it there. */}
+                <source media="(max-width: 860px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
+                <img
+                  src="/images/omar.webp"
+                  alt={localizedProfile.name}
+                  width={512}
+                  height={640}
+                  fetchPriority="high"
+                />
+              </picture>
+            </figure>
           </motion.div>
         </section>
 
@@ -237,25 +254,15 @@ export function HomePage() {
           </div>
         </section>
 
-        <section className="dark-section dark-awards" id="awards" aria-labelledby="awards-title">
+        <section className="dark-section" id="journey">
           <div className="dark-section-head">
-            <h2 id="awards-title">{copy.awardsTitle}</h2>
+            <Reveal>
+              <p className="dark-kicker">{copy.theRecord}</p>
+              <h2>{copy.journeyTitle}</h2>
+            </Reveal>
           </div>
-          <article className="dark-award-card">
-            <div className="dark-award-details">
-              <p className="dark-award-event">{copy.marsAwardEvent}</p>
-              <h3><bdi lang="en">Mars Life Line</bdi></h3>
-              <p className="dark-award-result">{copy.marsAwardResult}</p>
-              <p className="dark-award-summary">{copy.marsAwardSummary}</p>
-            </div>
-            <a className="dark-btn dark-award-link" href="https://baraa404.github.io/mars-life-line-game/">
-              {copy.marsAwardPlay}
-            </a>
-          </article>
+          <CareerTimeline items={localizedCareer} />
         </section>
-
-        <CoursesSection />
-        <CertificatesSection />
 
         <section className="dark-section dark-section-raise" id="expertise">
           <div className="dark-section-head">
@@ -277,24 +284,25 @@ export function HomePage() {
           </div>
         </section>
 
-        <section className="dark-section" id="journey">
+        <section className="dark-section dark-awards" id="awards" aria-labelledby="awards-title">
           <div className="dark-section-head">
-            <Reveal>
-              <p className="dark-kicker">{copy.theRecord}</p>
-              <h2>{copy.journeyTitle}</h2>
-            </Reveal>
+            <h2 id="awards-title">{copy.awardsTitle}</h2>
           </div>
-          <CareerTimeline items={localizedCareer} />
+          <article className="dark-award-card">
+            <div className="dark-award-details">
+              <p className="dark-award-event">{copy.marsAwardEvent}</p>
+              <h3><bdi lang="en">Mars Life Line</bdi></h3>
+              <p className="dark-award-result">{copy.marsAwardResult}</p>
+              <p className="dark-award-summary">{copy.marsAwardSummary}</p>
+            </div>
+            <a className="dark-btn dark-award-link" href="https://baraa404.github.io/mars-life-line-game/">
+              {copy.marsAwardPlay}
+            </a>
+          </article>
         </section>
 
-        <section className="dark-section" id="about">
-          <Reveal>
-            <div className="dark-about">
-              <p className="dark-kicker">{localizedAbout.heading}</p>
-              <p className="dark-about-text">{localizedAbout.body}</p>
-            </div>
-          </Reveal>
-        </section>
+        <CoursesSection />
+        <CertificatesSection />
 
         <footer className="dark-footer" id="contact">
           <div className="dark-footer-inner">
