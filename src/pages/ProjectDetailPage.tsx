@@ -21,7 +21,7 @@ import {
   localizeScreenshots,
   uiCopy,
 } from '../i18n/content.ts'
-import type { CSSProperties, ReactNode } from 'react'
+import { useEffect, type CSSProperties, type ReactNode } from 'react'
 import '../styles/projectGallery.css'
 
 function DetailSection({
@@ -83,6 +83,11 @@ export function ProjectDetailPage() {
   const copy = uiCopy[language]
   const localizedProfile = getLocalizedProfile(language)
   const project = baseProject ? localizeProject(baseProject, language) : undefined
+  const pageTitle = project ? `${project.title} · ${localizedProfile.name}` : copy.projectNotFound
+
+  useEffect(() => {
+    document.title = pageTitle
+  }, [pageTitle])
 
   const baseScreenshots = baseProject
     ? baseProject.id === 'balegh'
