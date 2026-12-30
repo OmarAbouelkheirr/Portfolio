@@ -9,6 +9,7 @@ export const projectCoverImages: Record<string, string> = {
   taqyeem: '/projects/covers/taqyeem.webp',
   platfit: '/projects/covers/platfit.webp',
   reboot: '/projects/covers/reboot.webp',
+  'reboot-hub-tutor': '/projects/covers/reboot-hub-tutor.webp',
   eventhub: '/projects/covers/eventhub.webp',
   taskmint: '/projects/covers/taskmint.webp',
   'keyword-guard': '/projects/covers/keyword-guard.webp',

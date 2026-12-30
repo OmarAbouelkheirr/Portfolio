@@ -127,7 +127,12 @@ export function ProjectDetailPage() {
   const tone = categoryTone(project.category)
   const detail = project.detail
   const hasLinks = Boolean(
-    project.storeUrl || project.demoUrl || project.videoUrl || project.downloadUrl || project.githubUrl,
+    project.storeUrl ||
+      project.modelUrl ||
+      project.demoUrl ||
+      project.videoUrl ||
+      project.downloadUrl ||
+      project.githubUrl,
   )
   const architectureNumber = detail.features?.length ? '07' : '06'
   const challengesNumber = detail.features?.length ? '08' : '07'
@@ -194,9 +199,19 @@ export function ProjectDetailPage() {
                     {copy.getOnGooglePlay}
                   </a>
                 ) : null}
-                {project.demoUrl ? (
+                {project.modelUrl ? (
                   <a
                     className={`dark-btn${!project.storeUrl ? ' dark-btn-primary' : ''}`}
+                    href={project.modelUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {copy.viewOnHuggingFace}
+                  </a>
+                ) : null}
+                {project.demoUrl ? (
+                  <a
+                    className={`dark-btn${!project.storeUrl && !project.modelUrl ? ' dark-btn-primary' : ''}`}
                     href={project.demoUrl}
                     target="_blank"
                     rel="noreferrer"
@@ -206,7 +221,7 @@ export function ProjectDetailPage() {
                 ) : null}
                 {project.videoUrl ? (
                   <a
-                    className={`dark-btn${!project.storeUrl && !project.demoUrl ? ' dark-btn-primary' : ''}`}
+                    className={`dark-btn${!project.storeUrl && !project.modelUrl && !project.demoUrl ? ' dark-btn-primary' : ''}`}
                     href={project.videoUrl}
                     target="_blank"
                     rel="noreferrer"
@@ -216,7 +231,7 @@ export function ProjectDetailPage() {
                 ) : null}
                 {project.downloadUrl ? (
                   <a
-                    className={`dark-btn${!project.storeUrl && !project.demoUrl && !project.videoUrl ? ' dark-btn-primary' : ''}`}
+                    className={`dark-btn${!project.storeUrl && !project.modelUrl && !project.demoUrl && !project.videoUrl ? ' dark-btn-primary' : ''}`}
                     href={project.downloadUrl}
                     target="_blank"
                     rel="noreferrer"
