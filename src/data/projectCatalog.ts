@@ -269,7 +269,7 @@ const rebootProject: PortfolioProject = {
   tags: ['React Three Fiber', 'TypeScript', 'Python', 'FastAPI', 'LangGraph', 'QLoRA', 'Cloudflare Workers'],
   summary:
     '3D city-builder that teaches programming, with an AI tutor that guides players without giving away the answer. Top 10 of 188 teams at the AI Summit 2026 Hackathon.',
-  demoUrl: 'https://reboot-game.3mora-tech.workers.dev/play',
+  demoUrl: 'https://reboot-game.3mora-tech.workers.dev/landing',
   videoUrl: 'https://youtu.be/527m196pvR4',
   // GitHub redirects this URL after the planned repo rename.
   githubUrl: 'https://github.com/OmarAbouelkheirr/REbuilt',
