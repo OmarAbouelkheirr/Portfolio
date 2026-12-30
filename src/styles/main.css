@@ -663,6 +663,10 @@ html.custom-cursor-enabled * {
   text-align: start;
 }
 
+.dark-award-card + .dark-award-card {
+  margin-block-start: 1rem;
+}
+
 .dark-award-details {
   min-inline-size: 0;
 }

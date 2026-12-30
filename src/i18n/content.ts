@@ -33,6 +33,9 @@ export const uiCopy = {
     marsAwardResult: 'Cairo Local Winner · Global Nominees',
     marsAwardSummary: 'A 3D browser game where kids restore a Martian outpost by balancing power, water, oxygen, food, and radiation safety.',
     marsAwardPlay: 'Play on desktop',
+    rebootAwardEvent: 'AI Summit 2026 Hackathon',
+    rebootAwardResult: 'Top 10 of 188 teams',
+    rebootAwardSummary: 'A 3D city-builder that teaches programming, with an AI tutor that guides players without giving away the answer.',
     coursesKicker: 'TECHNICAL EDUCATION',
     coursesTitle: 'Courses & Content Creation',
     coursesDeck: 'Creating structured technical courses and tutorials in Deep Learning, Big Data, Assembly, and Python Automation.',
@@ -128,6 +131,9 @@ export const uiCopy = {
     marsAwardResult: 'فوز محلي في القاهرة · ترشيح للتحكيم العالمي',
     marsAwardSummary: 'لعبة تعليمية ثلاثية الأبعاد يدير فيها الأطفال محطة على المريخ ويوازنون بين الطاقة والمياه والأكسجين والغذاء والحماية من الإشعاع.',
     marsAwardPlay: 'العب على الكمبيوتر',
+    rebootAwardEvent: 'هاكاثون AI Summit 2026',
+    rebootAwardResult: 'ضمن أفضل 10 فرق من أصل 188 فريقا',
+    rebootAwardSummary: 'لعبة بناء مدن ثلاثية الأبعاد تعلم البرمجة، مع معلم ذكي يوجه اللاعب دون أن يعطيه الحل.',
     coursesKicker: 'إثراء المحتوى التقني',
     coursesTitle: 'الدورات والمحتوى التعليمي',
     coursesDeck: 'سلاسل ودورات تعليمية متخصصة في الذكاء الاصطناعي، البيانات الضخمة، لغة التجميع، وأتمتة البرمجة.',
@@ -274,6 +280,43 @@ interface ProjectTranslation {
 }
 
 const projectArabic: Record<string, ProjectTranslation> = {
+  reboot: {
+    title: 'ريبوت',
+    summary:
+      'لعبة بناء مدن ثلاثية الأبعاد تعلم البرمجة، مع معلم ذكي يوجه اللاعب دون أن يعطيه الحل. ضمن أفضل 10 فرق من أصل 188 في هاكاثون AI Summit 2026.',
+    detail: {
+      overview:
+        'ريبوت لعبة متصفح بنيت لهاكاثون AI Summit 2026، ووصلت ضمن أفضل 10 فرق من أصل 188 فريقا. يعيد اللاعب الحياة إلى مدينة مظلمة ببرمجة عرباتها ومبانيها وسكانها عبر تسعة فصول. يبدأ بالكروت ثم البلوكات حتى يصل إلى كتابة الكود، ويساعده HUB، المعلم الذكي داخل اللعبة، عندما يتعثر.',
+      problem:
+        'يحتاج المبتدئ إلى المساعدة لحظة تعثره، لكن المساعد الذكي الذي يعطيه الحل جاهزا يحرمه من التعلم.',
+      solution:
+        'لعبة ثلاثية الأبعاد بمحررات تناسب مستويات مختلفة، مع معلم ذكي يقرأ حالة اللعبة، ويزيد المساعدة خطوة بخطوة، وتفحص ردوده الحساسة حتى لا تكشف الحل.',
+      role:
+        'مهندس ذكاء اصطناعي وألعاب ضمن فريق: بنيت سيرفر المعلم HUB وربطه باللعبة، وصوت HUB، والنموذج المدرب الخاص به، ومحررات البلوكات والكود المتكيفة. وقاد أحد أعضاء الفريق العمل على المدينة ثلاثية الأبعاد والبرمجة بالعربية وقسم رحلتي.',
+      features: [
+        'تسعة فصول من التسلسل والتكرار إلى الدوال والقوائم ومعالجة الأخطاء، مع وضع لعب حر',
+        'محررات كروت وبلوكات وكود موجه ونصي، تقترح حسب الخبرة وتتكيف مع الأداء',
+        'لغة REBOOT Script بالإنجليزية أو العامية المصرية، مع محرر كود من اليمين لليسار',
+        'معلم HUB يقرأ البرنامج والأخطاء وسجل التنفيذ، بالكتابة أو الصوت',
+        'تشغيل خطوة بخطوة مع تمييز السطر الحالي وسجل للتنفيذ',
+        'رحلتي: عرض للقراءة فقط للمدينة المحفوظة مع التقدم وملخص لولي الأمر',
+      ],
+      architecture: [
+        'عميل لعبة بـ React Three Fiber يشغل المحاكاة وبرامج اللاعب محليا، فتعمل الحملة دون سيرفر الذكاء الاصطناعي',
+        'سيرفر FastAPI متصل عبر WebSocket، مع LangGraph لتنسيق استدعاءات النموذج والأدوات ومراجعة الردود',
+        'موجه دلالي يختار بين أوضاع Guide وTutor وDebugger، ولكل وضع أدواته',
+        'عقد مشترك من 12 أداة لقراءة حالة اللعبة والإشارة إلى عناصر الواجهة',
+        'ذاكرة اللاعب في SQLite محليا وD1 على Cloudflare، مع استضافة اللعبة والسيرفر على Workers',
+        'نموذج تجريبي منفصل: Qwen2.5-1.5B مدرب بـ QLoRA ويعمل على المعالج عبر llama.cpp، ولم يربط باللعبة بعد',
+      ],
+      challenges: [
+        'مساعدة اللاعب المتعثر دون كشف الحل، من خلال سلم تلميحات وفحص للردود',
+        'تقليل استهلاك التوكنز في كل رسالة مع بقاء HUB على علم بحالة اللعبة',
+        'منع نموذج صغير من اختلاق المعلومات: ارتفعت الردود الجيدة من 32% إلى 68% على 150 سؤالا جديدا في اختبار أعمى أمام النموذج الأساسي',
+        'قبول برامج صحيحة مختلفة للمهمة نفسها بدلا من حل واحد ثابت',
+      ],
+    },
+  },
   platfit: {
     title: 'بلات فيت',
     summary:
@@ -663,6 +706,15 @@ export function localizeProject(project: PortfolioProject, language: Language): 
 type ScreenshotTranslation = Pick<ProjectScreenshot, 'title' | 'description'>
 
 const screenshotArabic: Record<string, ScreenshotTranslation[]> = {
+  reboot: [
+    { title: 'محرر البلوكات', description: 'مسار التوصيل في الفصل الثالث مبني ببلوك تكرار وأربعة أوامر.' },
+    { title: 'تشغيل الكود', description: 'تمييز السطر الجاري تنفيذه مع تسجيل كل خطوة في سجل التنفيذ.' },
+    { title: 'البرمجة بالعربية', description: 'حلقة التوصيل نفسها بالعامية المصرية داخل محرر من اليمين لليسار.' },
+    { title: 'المعلم الذكي HUB', description: 'HUB يجيب بالإنجليزية والعربية بجانب اللعبة.' },
+    { title: 'طلب من السكان', description: 'إحدى سكان المخيم تطلب كشاف إضاءة على اللاعب أن يبرمجه.' },
+    { title: 'مدينتي', description: 'عرض ثلاثي الأبعاد للقراءة فقط لمدينة محفوظة مع تفاصيل العربة.' },
+    { title: 'تقدمي', description: 'صفحة التقدم بالعربية مع مسار الفصول وملخص لولي الأمر.' },
+  ],
   balegh: [
     { title: 'الصفحة الرئيسية', description: 'الواجهة العربية الرئيسية التي تقدم بليغ وتجربة التعلم ومسارات الاستعداد لاختبار القدرات.' },
     { title: 'دليل الدورات', description: 'دليل عام لاكتشاف الدورات المتاحة وفتح مسار التعلم الخاص بكل دورة.' },

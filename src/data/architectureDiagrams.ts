@@ -134,6 +134,28 @@ const platfit: ArchDiagram = {
   ],
 }
 
+const reboot: ArchDiagram = {
+  columns: 4,
+  rows: 3,
+  nodes: [
+    { id: 'game', label: 'Game client', sub: 'React Three Fiber · local simulation', col: 1, row: 1, rowSpan: 3, highlight: true },
+    { id: 'api', label: 'FastAPI', sub: 'session · router · hint ladder', col: 2, row: 1, rowSpan: 3 },
+    { id: 'agent', label: 'LangGraph agent', sub: 'Guide · Tutor · Debugger', col: 3, row: 1, rowSpan: 3 },
+    { id: 'llm', label: 'Cloud LLMs', sub: 'model + fallbacks', col: 4, row: 1 },
+    { id: 'guard', label: 'ReplyGuard', sub: 'answer-leak checks', col: 4, row: 2 },
+    { id: 'memory', label: 'Player memory', sub: 'SQLite · Cloudflare D1', col: 4, row: 3 },
+  ],
+  edges: [
+    { gap: 1, row: 1, label: 'question', dir: 'right' },
+    { gap: 1, row: 2, label: 'tools', dir: 'both' },
+    { gap: 1, row: 3, label: 'reply', dir: 'left' },
+    { gap: 2, row: 2, label: 'turn', dir: 'both' },
+    { gap: 3, row: 1, label: 'LiteLLM', dir: 'both' },
+    { gap: 3, row: 2, label: 'review', dir: 'both' },
+    { gap: 3, row: 3, label: 'history', dir: 'both' },
+  ],
+}
+
 const eventhub: ArchDiagram = {
   columns: 3,
   rows: 3,
@@ -328,6 +350,7 @@ const diagrams: Record<string, ArchDiagram> = {
   nabra,
   taqyeem,
   platfit,
+  reboot,
   eventhub,
   cinemaverse,
   taskmint,
