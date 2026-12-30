@@ -8,6 +8,7 @@ export const projectCoverImages: Record<string, string> = {
   nabra: '/projects/covers/nabra.webp',
   taqyeem: '/projects/covers/taqyeem.webp',
   platfit: '/projects/covers/platfit.webp',
+  reboot: '/projects/covers/reboot.webp',
   eventhub: '/projects/covers/eventhub.webp',
   taskmint: '/projects/covers/taskmint.webp',
   'keyword-guard': '/projects/covers/keyword-guard.webp',
@@ -26,6 +27,43 @@ export const projectCoverImages: Record<string, string> = {
 }
 
 export const projectScreenshots: Record<string, ProjectScreenshot[]> = {
+  reboot: [
+    {
+      src: '/projects/reboot/blocks.webp',
+      title: 'Block Editor',
+      description: 'Chapter 3 delivery route built with a repeat block and four actions.',
+    },
+    {
+      src: '/projects/reboot/code.webp',
+      title: 'Running Code',
+      description: 'The running line is highlighted while the trace records each step.',
+    },
+    {
+      src: '/projects/reboot/arabic.webp',
+      title: 'Arabic Code',
+      description: 'The same delivery loop in Egyptian Arabic with a right-to-left editor.',
+    },
+    {
+      src: '/projects/reboot/hub-chat.webp',
+      title: 'HUB Tutor',
+      description: 'HUB answering in English and Arabic next to the game.',
+    },
+    {
+      src: '/projects/reboot/request.webp',
+      title: 'Resident Request',
+      description: 'A resident asks for a floodlight that the player has to program.',
+    },
+    {
+      src: '/projects/reboot/my-city.webp',
+      title: 'My City',
+      description: 'Read-only 3D view of a saved city with cart details.',
+    },
+    {
+      src: '/projects/reboot/progress.webp',
+      title: 'My Progress',
+      description: 'Arabic progress page with the chapter route and a parent summary.',
+    },
+  ],
   cinemaverse: [
     {
       src: 'https://raw.githubusercontent.com/OmarAbouelkheirr/CinemaVerse/main/docs/Images/Admin%20User.png',

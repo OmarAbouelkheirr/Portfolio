@@ -29,6 +29,13 @@ export const projectThemes: Record<string, ProjectTheme> = {
     heroImage: '/projects/covers/platfit-logo.webp',
     frame: 'logo',
   },
+  reboot: {
+    accent: '#f0b03c',
+    glow: '176, 112, 24',
+    heroImage: '/projects/reboot/blocks.webp',
+    frame: 'browser',
+    backdrop: '/projects/reboot/blocks.webp',
+  },
   taqyeem: {
     accent: '#6ea8ff',
     glow: '40, 100, 220',

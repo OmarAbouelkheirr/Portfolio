@@ -261,6 +261,71 @@ const platfitProject: PortfolioProject = {
   },
 }
 
+const rebootProject: PortfolioProject = {
+  id: 'reboot',
+  title: 'REBOOT',
+  category: 'AI & ML',
+  year: '2026',
+  tags: ['React Three Fiber', 'TypeScript', 'Python', 'FastAPI', 'LangGraph', 'QLoRA', 'Cloudflare Workers'],
+  summary:
+    '3D city-builder that teaches programming, with an AI tutor that guides players without giving away the answer. Top 10 of 188 teams at the AI Summit 2026 Hackathon.',
+  demoUrl: 'https://reboot-game.3mora-tech.workers.dev/play',
+  videoUrl: 'https://youtu.be/527m196pvR4',
+  // GitHub redirects this URL after the planned repo rename.
+  githubUrl: 'https://github.com/OmarAbouelkheirr/REbuilt',
+  detail: {
+    overview:
+      'REBOOT is a browser game built for the AI Summit 2026 Hackathon, where it placed in the top 10 of 188 teams. Players rebuild a dark city by programming its carts, buildings, and residents across nine chapters. They can start with cards, move to blocks, and end up writing code, while HUB, the in-game AI tutor, helps when they get stuck.',
+    problem:
+      'Beginners need help at the moment they get stuck, but an AI assistant that hands over the solution takes the learning away.',
+    solution:
+      'A 3D game with editors for different levels, paired with an AI tutor that reads the live game state, raises its help one step at a time, and has guarded replies checked for leaked answers.',
+    role:
+      'AI & Game Engineer, within a team: built the HUB tutor server and its connection to the game, HUB voice, the fine-tuned tutor model, and the block and adaptive code editors. The 3D city, Arabic code mode, and My Journey were led by a teammate.',
+    stack: [
+      'React',
+      'TypeScript',
+      'Three.js / React Three Fiber',
+      'Zustand',
+      'Blockly',
+      'CodeMirror 6',
+      'Python',
+      'FastAPI',
+      'WebSocket',
+      'LangGraph',
+      'LiteLLM',
+      'Qwen2.5-1.5B + QLoRA',
+      'llama.cpp',
+      'SQLite / Cloudflare D1',
+      'Cloudflare Workers',
+      'Vitest, Playwright, pytest',
+    ],
+    features: [
+      'Nine chapters, from sequences and loops to functions, lists, and error handling, plus Free Play',
+      'Cards, blocks, guided, and text editors, suggested by experience and adjusted to performance',
+      'REBOOT Script in English or Egyptian Arabic, with a right-to-left code editor',
+      'HUB tutor that reads the program, errors, and execution trace, by chat or voice',
+      'Step-by-step runs with line highlighting and a trace',
+      'My Journey: a read-only view of the saved city, with progress and a parent summary',
+    ],
+    architecture: [
+      'React Three Fiber game client that runs the simulation and player programs locally, so the campaign works without the AI server',
+      'FastAPI server connected over WebSocket, with a LangGraph loop coordinating model calls, tools, and reply review',
+      'Semantic router that picks a Guide, Tutor, or Debugger mode, each with its own tools',
+      'Shared contract of 12 tools for reading the game state and pointing to the interface',
+      'Player memory in SQLite locally and D1 on Cloudflare, with the game and server hosted on Workers',
+      'Separate experimental model: Qwen2.5-1.5B fine-tuned with QLoRA and run on CPU with llama.cpp, not yet wired into the game',
+    ],
+    challenges: [
+      'Helping a stuck player without revealing the solution, using a hint ladder and a reply guard',
+      'Cutting token use per turn while keeping HUB aware of the current game state',
+      'Stopping a small model from inventing facts: good replies rose from 32% to 68% on 150 new questions in a blind test against the base model',
+      'Accepting different valid programs for the same task instead of one fixed answer',
+    ],
+    screenshots: [],
+  },
+}
+
 const projectLinkOverrides: Record<string, Pick<PortfolioProject, 'demoUrl' | 'githubUrl'>> = {
   eventhub: {
     demoUrl: 'http://onlineticketing.runasp.net/',
@@ -310,6 +375,7 @@ const LIVE_PROJECT_IDS = new Set([
   'balegh',
   'taqyeem',
   'platfit',
+  'reboot',
   'nabra',
   'taskmint',
   'study-tracker',
@@ -321,6 +387,7 @@ export const projects: PortfolioProject[] = [
   baleghProject,
   taqyeemProject,
   platfitProject,
+  rebootProject,
   nabraProject,
   ...(baseProjects
     .filter((project) => project.id !== 'masar')

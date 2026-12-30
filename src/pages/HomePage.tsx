@@ -272,6 +272,17 @@ export function HomePage() {
               {copy.marsAwardPlay}
             </a>
           </article>
+          <article className="dark-award-card">
+            <div className="dark-award-details">
+              <p className="dark-award-event">{copy.rebootAwardEvent}</p>
+              <h3><bdi lang="en">REBOOT</bdi></h3>
+              <p className="dark-award-result">{copy.rebootAwardResult}</p>
+              <p className="dark-award-summary">{copy.rebootAwardSummary}</p>
+            </div>
+            <Link className="dark-btn dark-award-link" to="/projects/reboot">
+              {copy.openCaseStudy}
+            </Link>
+          </article>
         </section>
 
         <section className="dark-section" id="journey">
