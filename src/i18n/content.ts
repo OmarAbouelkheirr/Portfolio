@@ -61,6 +61,7 @@ export const uiCopy = {
     projectNotFound: 'Project not found',
     backToProjects: 'Back to projects',
     openLiveDemo: 'Open live demo',
+    getOnGooglePlay: 'Get it on Google Play',
     watchDemoVideo: 'Watch demo video',
     downloadApk: 'Download Android APK',
     viewSource: 'View source',
@@ -155,6 +156,7 @@ export const uiCopy = {
     projectNotFound: 'المشروع غير موجود',
     backToProjects: 'العودة إلى المشاريع',
     openLiveDemo: 'فتح النسخة الحية',
+    getOnGooglePlay: 'حمّل التطبيق من Google Play',
     watchDemoVideo: 'مشاهدة فيديو العرض',
     downloadApk: 'تحميل تطبيق أندرويد (APK)',
     viewSource: 'عرض الكود المصدري',
@@ -272,6 +274,42 @@ interface ProjectTranslation {
 }
 
 const projectArabic: Record<string, ProjectTranslation> = {
+  platfit: {
+    title: 'بلات فيت',
+    summary:
+      'منصة تدريب رياضي تربط المدربين بالمتدربين من خلال خطط التمرين والتغذية والاشتراكات والمحادثات ومتابعة التقدم. منشورة على Google Play.',
+    detail: {
+      overview:
+        'بلات فيت منصة تدريب رياضي تعمل في الإنتاج. ينشر المدرب باقاته ويسند خطط التمرين والتغذية ويتابع كل متدرب، بينما يتبع المتدرب برنامجه اليومي ويسجل تقدمه ويتواصل مع مدربه من تطبيق موبايل واحد، مع لوحة إدارة لتشغيل المنصة.',
+      problem:
+        'يحتاج المدربون إلى مكان واحد لإدارة الخطط والاشتراكات والمتابعة، بينما يحتاج المتدربون إلى برنامج يومي واضح.',
+      solution:
+        'باك إند Modular Monolith باستخدام ASP.NET Core يخدم تطبيق Flutter ولوحة إدارة Angular، مع محادثات عبر SignalR ومهام مجدولة وإشعارات فورية.',
+      role:
+        'مهندس باك إند في Bego ضمن فريق: حولت متطلبات العميل إلى قواعد عمل، وبنيت معظم مزايا الخطط والاشتراكات والمتابعة. تطبيق Flutter ولوحة إدارة Angular من تنفيذ زملائي في الفريق.',
+      features: [
+        'خطط تمرين وتغذية بتاريخ بداية ونهاية، مع بدائل للوجبات',
+        'تسجيل يومي للتمارين والوجبات مع متابعة نسبة الالتزام',
+        'باقات للمدربين، والموافقة على الاشتراكات، وحدود للدعوات المجانية',
+        'نماذج مخصصة ومهام واجتماعات وتقويم موحد',
+        'محادثات لحظية وإشعارات فورية ورسائل تلقائية',
+        'إحالات للمدربين ولوحة إدارة',
+      ],
+      architecture: [
+        'Modular Monolith باستخدام ASP.NET Core مقسم إلى وحدات Identity وClient وCoach وAdmin وMessaging وNotifications وBackground Jobs',
+        'واجهة API واحدة خلف Nginx تخدم تطبيق Flutter ولوحة إدارة Angular',
+        'قاعدة بيانات PostgreSQL عبر Entity Framework Core، مع Redis للكاش وAmazon S3 للوسائط',
+        'SignalR Hub للمحادثات اللحظية، وFirebase Cloud Messaging للإشعارات',
+        'مهام Hangfire تعمل داخل الـ API لتنبيهات الاجتماعات والرسائل التلقائية وانتهاء الاشتراكات والخطط',
+      ],
+      challenges: [
+        'السماح باشتراك نشط واحد وطلب معلق واحد فقط لكل متدرب',
+        'الحفاظ على تزامن claims المستخدم عند تغير حالة الاشتراك',
+        'منع ضياع تنبيهات الاجتماعات المجدولة عند تأخر تشغيل المهمة',
+        'تحديد تمرين كل يوم اعتمادا على تاريخ بداية الخطة',
+      ],
+    },
+  },
   taqyeem: {
     title: 'تقييم',
     summary:

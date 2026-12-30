@@ -108,6 +108,32 @@ const taqyeem: ArchDiagram = {
   ],
 }
 
+const platfit: ArchDiagram = {
+  columns: 4,
+  rows: 4,
+  nodes: [
+    { id: 'app', label: 'Mobile app', sub: 'Flutter · coach & trainee', col: 1, row: 1, rowSpan: 2, highlight: true },
+    { id: 'admin', label: 'Admin panel', sub: 'Angular 22', col: 1, row: 3, rowSpan: 2 },
+    { id: 'nginx', label: 'Nginx', sub: 'reverse proxy · TLS', col: 2, row: 1, rowSpan: 4 },
+    { id: 'api', label: 'ASP.NET Core API', sub: 'modules · SignalR · Hangfire jobs', col: 3, row: 1, rowSpan: 4 },
+    { id: 'pg', label: 'PostgreSQL', sub: 'source of truth', col: 4, row: 1 },
+    { id: 'redis', label: 'Redis', sub: 'cache', col: 4, row: 2 },
+    { id: 's3', label: 'Amazon S3', sub: 'files & media', col: 4, row: 3 },
+    { id: 'fcm', label: 'Firebase FCM', sub: 'push notifications', col: 4, row: 4 },
+  ],
+  edges: [
+    { gap: 1, row: 1, label: 'HTTPS', dir: 'right' },
+    { gap: 1, row: 2, label: 'chat', dir: 'both' },
+    { gap: 1, row: 3, label: 'HTTPS', dir: 'right' },
+    { gap: 2, row: 1, label: '/api', dir: 'right' },
+    { gap: 2, row: 2, label: '/hubs', dir: 'both' },
+    { gap: 3, row: 1, label: 'EF Core', dir: 'right' },
+    { gap: 3, row: 2, label: 'cache', dir: 'both' },
+    { gap: 3, row: 3, label: 'files', dir: 'right' },
+    { gap: 3, row: 4, label: 'push', dir: 'right' },
+  ],
+}
+
 const eventhub: ArchDiagram = {
   columns: 3,
   rows: 3,
@@ -301,6 +327,7 @@ const diagrams: Record<string, ArchDiagram> = {
   balegh,
   nabra,
   taqyeem,
+  platfit,
   eventhub,
   cinemaverse,
   taskmint,

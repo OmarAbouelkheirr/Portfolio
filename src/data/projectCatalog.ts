@@ -203,6 +203,64 @@ const taqyeemProject: PortfolioProject = {
   },
 }
 
+const platfitProject: PortfolioProject = {
+  id: 'platfit',
+  title: 'PlatFit',
+  category: 'Web & SaaS',
+  year: '2026',
+  tags: ['.NET 10', 'ASP.NET Core', 'PostgreSQL', 'Redis', 'SignalR', 'Hangfire', 'Firebase FCM', 'Docker'],
+  summary:
+    'Fitness coaching platform connecting coaches and trainees through workout and nutrition plans, subscriptions, chat, and progress tracking. Published on Google Play.',
+  storeUrl: 'https://play.google.com/store/apps/details?id=com.app.platfit',
+  detail: {
+    overview:
+      'PlatFit is a live fitness coaching platform. Coaches publish packages, assign workout and nutrition plans, and follow each trainee, while trainees follow a daily program, log their progress, and talk to their coach in one mobile app. An admin panel covers platform operations.',
+    problem:
+      'Coaches need one place to manage plans, subscriptions, and follow-up, while trainees need a clear daily program.',
+    solution:
+      'An ASP.NET Core modular monolith serving a Flutter app and an Angular admin panel, with SignalR chat, scheduled jobs, and push notifications.',
+    role:
+      'Backend Engineer at Bego, within a team: translated client requirements into business rules and built most of the plan, subscription, and tracking features. The Flutter app and Angular admin panel were built by teammates.',
+    stack: [
+      '.NET 10',
+      'ASP.NET Core',
+      'Entity Framework Core',
+      'PostgreSQL',
+      'Redis',
+      'SignalR',
+      'Hangfire',
+      'Firebase FCM',
+      'Amazon S3',
+      'NSwag',
+      'Docker',
+      'Nginx',
+      'xUnit',
+    ],
+    features: [
+      'Workout and nutrition plans with start and end dates, and meal alternatives',
+      'Daily workout and meal logging with commitment tracking',
+      'Coach packages, subscription approval, and free-invite limits',
+      'Custom forms, tasks, meetings, and a unified calendar',
+      'Real-time chat, push notifications, and automated messages',
+      'Coach referrals and an admin panel',
+    ],
+    architecture: [
+      'ASP.NET Core modular monolith split into Identity, Client, Coach, Admin, Messaging, Notifications, and Background Jobs modules',
+      'One API behind Nginx serving both the Flutter app and the Angular admin panel',
+      'PostgreSQL through Entity Framework Core, with Redis for caching and Amazon S3 for media',
+      'SignalR hub for live chat, with Firebase Cloud Messaging for push notifications',
+      'Hangfire jobs running inside the API for meeting alerts, automated messages, and subscription and plan expiry',
+    ],
+    challenges: [
+      'Allowing only one active and one pending subscription per trainee',
+      'Keeping user claims in sync when a subscription changes status',
+      'Preventing scheduled meeting alerts from being missed when a job runs late',
+      "Resolving each day's workout from the plan's start date",
+    ],
+    screenshots: [],
+  },
+}
+
 const projectLinkOverrides: Record<string, Pick<PortfolioProject, 'demoUrl' | 'githubUrl'>> = {
   eventhub: {
     demoUrl: 'http://onlineticketing.runasp.net/',
@@ -251,6 +309,7 @@ export const FEATURED_ID = 'balegh'
 const LIVE_PROJECT_IDS = new Set([
   'balegh',
   'taqyeem',
+  'platfit',
   'nabra',
   'taskmint',
   'study-tracker',
@@ -260,8 +319,9 @@ const LIVE_PROJECT_IDS = new Set([
 
 export const projects: PortfolioProject[] = [
   baleghProject,
-  nabraProject,
   taqyeemProject,
+  platfitProject,
+  nabraProject,
   ...(baseProjects
     .filter((project) => project.id !== 'masar')
     .map((project) => ({
