@@ -46,6 +46,8 @@ export interface Project {
   demoUrl?: string
   videoUrl?: string
   downloadUrl?: string
+  /** App store listing. */
+  storeUrl?: string
   githubUrl?: string
   detail: ProjectDetail
 }

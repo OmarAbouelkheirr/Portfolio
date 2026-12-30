@@ -1,7 +1,7 @@
 // Per-project visual identity for the project detail page.
 // Projects without an entry keep the default site look.
 
-export type HeroFrame = 'browser' | 'phone' | 'window'
+export type HeroFrame = 'browser' | 'phone' | 'window' | 'logo'
 
 export interface ProjectTheme {
   /** Accent color used for buttons, kickers, and highlights. */
@@ -22,6 +22,12 @@ export const projectThemes: Record<string, ProjectTheme> = {
     glow: '20, 110, 80',
     heroImage: '/projects/covers/nabra-screen.webp',
     frame: 'phone',
+  },
+  platfit: {
+    accent: '#2dd4bf',
+    glow: '15, 118, 110',
+    heroImage: '/projects/covers/platfit-logo.webp',
+    frame: 'logo',
   },
   taqyeem: {
     accent: '#6ea8ff',

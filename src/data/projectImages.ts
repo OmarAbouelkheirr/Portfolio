@@ -7,6 +7,7 @@ export interface ProjectScreenshot {
 export const projectCoverImages: Record<string, string> = {
   nabra: '/projects/covers/nabra.webp',
   taqyeem: '/projects/covers/taqyeem.webp',
+  platfit: '/projects/covers/platfit.webp',
   eventhub: '/projects/covers/eventhub.webp',
   taskmint: '/projects/covers/taskmint.webp',
   'keyword-guard': '/projects/covers/keyword-guard.webp',

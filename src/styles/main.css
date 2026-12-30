@@ -1933,7 +1933,8 @@ html.custom-cursor-enabled * {
 }
 
 /* Phone: text and device side by side */
-.dark-detail-hero.is-phone {
+.dark-detail-hero.is-phone,
+.dark-detail-hero.is-logo {
   grid-template-columns: minmax(0, 1fr) minmax(240px, 330px);
 }
 
@@ -2004,6 +2005,11 @@ html.custom-cursor-enabled * {
   border-radius: 36px;
 }
 
+/* App logo only, no device around it */
+.is-logo .dark-frame {
+  border-radius: 23%;
+}
+
 .dark-frame-notch {
   position: absolute;
   top: 20px;
@@ -2017,8 +2023,14 @@ html.custom-cursor-enabled * {
 }
 
 @media (max-width: 860px) {
-  .dark-detail-hero.is-phone {
+  .dark-detail-hero.is-phone,
+  .dark-detail-hero.is-logo {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .is-logo.dark-detail-hero-media {
+    width: min(48vw, 200px);
+    margin-inline: auto;
   }
 
   .is-phone.dark-detail-hero-media {
