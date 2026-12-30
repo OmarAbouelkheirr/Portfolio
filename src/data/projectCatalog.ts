@@ -264,7 +264,7 @@ const platfitProject: PortfolioProject = {
 const rebootProject: PortfolioProject = {
   id: 'reboot',
   title: 'REBOOT',
-  category: 'AI & ML',
+  category: 'Games',
   year: '2026',
   tags: ['React Three Fiber', 'TypeScript', 'Python', 'FastAPI', 'LangGraph', 'QLoRA', 'Cloudflare Workers'],
   summary:
@@ -321,6 +321,61 @@ const rebootProject: PortfolioProject = {
       'Cutting token use per turn while keeping HUB aware of the current game state',
       'Stopping a small model from inventing facts: good replies rose from 32% to 68% on 150 new questions in a blind test against the base model',
       'Accepting different valid programs for the same task instead of one fixed answer',
+    ],
+    screenshots: [],
+  },
+}
+
+const hubTutorProject: PortfolioProject = {
+  id: 'reboot-hub-tutor',
+  title: 'REBOOT HUB Tutor',
+  category: 'AI & ML',
+  year: '2026',
+  tags: ['Qwen2.5-1.5B', 'QLoRA', 'PEFT', 'Transformers', 'GGUF', 'llama.cpp', 'Python'],
+  summary:
+    'Small tutor model for the game REBOOT, fine-tuned from Qwen2.5-1.5B with QLoRA. It runs offline on a CPU and raised good replies from 32% to 68% in a blind test.',
+  modelUrl: 'https://huggingface.co/dev3mora/reboot-hub-tutor',
+  githubUrl: 'https://github.com/OmarAbouelkheirr/REbuilt/tree/main/ml/hub-tutor',
+  detail: {
+    overview:
+      "REBOOT HUB Tutor is an experimental English model for HUB, the AI tutor in the programming game REBOOT. It handles the easy, repetitive questions: what to do next, mission facts, and first-level lesson help. It is published on Hugging Face as a GGUF file and a LoRA adapter, and is not wired into the game yet.",
+    problem:
+      'Many player questions are simple, but each one costs a cloud call. A small base model is cheaper, yet it invents facts about the game.',
+    solution:
+      'Fine-tune a 1.5B model to answer only from mission facts placed in the prompt, admit when a detail is missing, and leave concepts and debugging to the cloud tutor.',
+    role:
+      'ML Engineer: built and checked the dataset, trained the model, ran the blind evaluation and error analysis, compared it with the cloud tutor, and published it.',
+    stack: [
+      'Python',
+      'PyTorch',
+      'Transformers',
+      'PEFT',
+      'bitsandbytes',
+      'Qwen2.5-1.5B-Instruct',
+      'QLoRA (4-bit NF4)',
+      'llama.cpp',
+      'GGUF Q4_K_M',
+      'Hugging Face Hub',
+    ],
+    features: [
+      'Three modes: next step, lesson clarification, and concept explanation',
+      'Median reply time of 1.6 s on a desktop CPU, with no GPU or internet',
+      'File of about 1 GB for llama.cpp, LM Studio, or Ollama',
+      'Admits missing details: 39 of 50 unanswerable questions, against 1 for the base model',
+      'Model card with the exact prompt format, results, and limitations',
+    ],
+    architecture: [
+      'Dataset of 600 training and 100 validation examples over 50 mission and concept groups, with facts traced to the game code',
+      'Builder check that rejects any reply containing a number missing from its facts',
+      'QLoRA training for 14.4 minutes on an RTX 2060 with 6 GB, keeping the checkpoint with the best validation loss',
+      'Adapter merged and quantized to Q4_K_M GGUF for CPU use with llama.cpp',
+      'Blind A/B evaluation on 150 new questions, graded by an LLM, with a second reader agreeing on 84 of 90 replies',
+    ],
+    challenges: [
+      'The first version learned the style but invented facts on new missions, so the second puts the facts in the prompt',
+      'Concept explanations did not improve (18 to 17 of 36), so they stay with the cloud tutor',
+      '27 test questions were close to training ones; on the other 123, good replies still rose from 32% to 63%',
+      'Some correct replies still end with an invented extra step, so they need checking before reaching players',
     ],
     screenshots: [],
   },
@@ -388,6 +443,7 @@ export const projects: PortfolioProject[] = [
   taqyeemProject,
   platfitProject,
   rebootProject,
+  hubTutorProject,
   nabraProject,
   ...(baseProjects
     .filter((project) => project.id !== 'masar')

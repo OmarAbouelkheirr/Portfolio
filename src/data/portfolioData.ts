@@ -4,7 +4,7 @@ export type Category =
   | 'Desktop Systems'
   | 'Telegram Mini Apps'
   | 'Telegram Bots'
-  | 'Unity Games'
+  | 'Games'
 
 export const CATEGORIES: Category[] = [
   'Web & SaaS',
@@ -12,7 +12,7 @@ export const CATEGORIES: Category[] = [
   'Desktop Systems',
   'Telegram Mini Apps',
   'Telegram Bots',
-  'Unity Games',
+  'Games',
 ]
 
 export const CATEGORY_FILTERS: Array<'All' | Category> = ['All', ...CATEGORIES]
@@ -48,6 +48,8 @@ export interface Project {
   downloadUrl?: string
   /** App store listing. */
   storeUrl?: string
+  /** Published model page. */
+  modelUrl?: string
   githubUrl?: string
   detail: ProjectDetail
 }
@@ -276,7 +278,7 @@ export const projects: Project[] = [
   {
     id: 'how-to-train-your-ai',
     title: 'How To Train Your AI',
-    category: 'Unity Games',
+    category: 'Games',
     year: '2026',
     tags: ['Unity 6', 'C#', 'Gameplay Systems', 'Cinemachine', 'ScriptableObjects', 'Event-Driven'],
     summary: 'Narrative-driven Unity first-person experience where the player trains a robot through connected gameplay systems and mini-games.',
@@ -436,7 +438,7 @@ export function categoryTone(category: Category): string {
       return '#89c997'
     case 'Telegram Bots':
       return '#8ba5d8'
-    case 'Unity Games':
+    case 'Games':
       return '#d88ba5'
     default:
       return '#c9a86a'

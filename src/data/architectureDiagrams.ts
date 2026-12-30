@@ -156,6 +156,30 @@ const reboot: ArchDiagram = {
   ],
 }
 
+const hubTutor: ArchDiagram = {
+  columns: 5,
+  rows: 2,
+  nodes: [
+    { id: 'facts', label: 'Mission facts', sub: 'traced to game code', col: 1, row: 1 },
+    { id: 'base', label: 'Qwen2.5-1.5B', sub: 'base model · 4-bit', col: 1, row: 2 },
+    { id: 'data', label: 'Dataset builder', sub: '600 train · 100 validation', col: 2, row: 1 },
+    { id: 'train', label: 'QLoRA training', sub: 'RTX 2060 · 14.4 min', col: 3, row: 1, rowSpan: 2, highlight: true },
+    { id: 'eval', label: 'Blind A/B test', sub: '150 new questions', col: 4, row: 1 },
+    { id: 'gguf', label: 'GGUF Q4_K_M', sub: 'about 1 GB', col: 4, row: 2 },
+    { id: 'hf', label: 'Hugging Face', sub: 'model card · adapter', col: 5, row: 1 },
+    { id: 'cpu', label: 'llama.cpp', sub: 'CPU · 1.6 s median', col: 5, row: 2 },
+  ],
+  edges: [
+    { gap: 1, row: 1, label: 'facts', dir: 'right' },
+    { gap: 2, row: 1, label: 'chat rows', dir: 'right' },
+    { gap: 2, row: 2, label: 'weights', dir: 'right' },
+    { gap: 3, row: 1, label: 'evaluate', dir: 'right' },
+    { gap: 3, row: 2, label: 'merge', dir: 'right' },
+    { gap: 4, row: 1, label: 'publish', dir: 'right' },
+    { gap: 4, row: 2, label: 'run', dir: 'right' },
+  ],
+}
+
 const eventhub: ArchDiagram = {
   columns: 3,
   rows: 3,
@@ -351,6 +375,7 @@ const diagrams: Record<string, ArchDiagram> = {
   taqyeem,
   platfit,
   reboot,
+  'reboot-hub-tutor': hubTutor,
   eventhub,
   cinemaverse,
   taskmint,

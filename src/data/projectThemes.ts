@@ -36,6 +36,12 @@ export const projectThemes: Record<string, ProjectTheme> = {
     frame: 'browser',
     backdrop: '/projects/reboot/blocks.webp',
   },
+  'reboot-hub-tutor': {
+    accent: '#9db0ff',
+    glow: '70, 90, 210',
+    heroImage: '/projects/covers/reboot-hub-tutor-chat.webp',
+    frame: 'window',
+  },
   taqyeem: {
     accent: '#6ea8ff',
     glow: '40, 100, 220',
